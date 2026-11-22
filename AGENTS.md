@@ -10,9 +10,9 @@
 |------------------|---------|
 | [`README.md`](README.md) | Overview of the Universal Closed-Loop Software Factory architecture (Inner Loop + Outer Loop) |
 | [`feedback.md`](feedback.md) | Closed-loop Observer signal log from real agent runs |
-| [`core/rules/factory-protocol.md`](core/rules/factory-protocol.md) | Always-on Factory Guardrails: Inverse Trust Pyramid, Model-Tier Routing, Wave Isolation, 3-Strike Telemetry, Cross-Model Arbiter |
-| [`core/skills/`](core/skills/) | 5 Universal Factory Lifecycle Skills (`blueprint/`, `dispatch/`, `verify/`, `ship/`, `observe/`) |
-| [`core/templates/`](core/templates/) | Universal Stack-Agnostic Templates (`AGENTS.md.template`, `stack-rules.md.template`, `CLAUDE.md.template`, `INDEX.md.template`, `issues.md.template`, `telemetry.md.template`) |
+| [`.agents/rules/factory-protocol.md`](.agents/rules/factory-protocol.md) | Always-on Factory Guardrails: Inverse Trust Pyramid, Model-Tier Routing, Wave Isolation, 3-Strike Telemetry, Cross-Model Arbiter |
+| [`.agents/skills/`](.agents/skills/) | 5 Universal Factory Lifecycle Skills (`blueprint/`, `dispatch/`, `verify/`, `ship/`, `observe/`) |
+| [`.agents/templates/`](.agents/templates/) | Universal Stack-Agnostic Templates (`AGENTS.md.template`, `stack-rules.md.template`, `CLAUDE.md.template`, `INDEX.md.template`, `issues.md.template`, `telemetry.md.template`) |
 | [`scripts/`](scripts/) | Factory Deployment & Eval scripts (`sync-factory.ps1`, `sync-factory.sh`, `eval-factory.ps1`, `eval-factory.sh`) |
 
 ---

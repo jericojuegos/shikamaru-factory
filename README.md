@@ -47,13 +47,13 @@ flowchart LR
 
 | Path | Purpose |
 | :--- | :--- |
-| [`core/rules/factory-protocol.md`](core/rules/factory-protocol.md) | Always-on Factory Guardrails: Inverse Trust Pyramid, Model-Tier Routing, Wave Isolation, 3-Strike Telemetry, Arbiter Gate |
-| [`core/skills/blueprint/`](core/skills/blueprint/SKILL.md) | **`/blueprint`** — Universal Stack Auto-Discovery, `stack-rules.md` (`<= 80` lines) Tailoring, Wave Matrix & Unified `spec.md` Compiler |
-| [`core/skills/dispatch/`](core/skills/dispatch/SKILL.md) | **`/dispatch`** — Dynamic `00-scaffold` 0-Token Mechanical Architecture Linter Generator & Parallel Subagent Wave Orchestrator |
-| [`core/skills/verify/`](core/skills/verify/SKILL.md) | **`/verify`** — Mechanical Linter Gate, Blind-Diff Arbiter, `flash` Browser QA & Online Eval Scorecard |
-| [`core/skills/ship/`](core/skills/ship/SKILL.md) | **`/ship`** — Path-Scoped Per-Feature Commit & Evidence PR Pipeline |
-| [`core/skills/observe/`](core/skills/observe/SKILL.md) | **`/observe`** — Closed-Loop Observer Agent (Self-Improving Factory Workflow) |
-| [`core/templates/`](core/templates/) | Universal Stack-Agnostic Starter Templates (`AGENTS.md.template`, `stack-rules.md.template`, `telemetry.md.template`) |
+| [`.agents/rules/factory-protocol.md`](.agents/rules/factory-protocol.md) | Always-on Factory Guardrails: Inverse Trust Pyramid, Model-Tier Routing, Wave Isolation, 3-Strike Telemetry, Arbiter Gate |
+| [`.agents/skills/blueprint/`](.agents/skills/blueprint/SKILL.md) | **`/blueprint`** — Universal Stack Auto-Discovery, `stack-rules.md` (`<= 80` lines) Tailoring, Wave Matrix & Unified `spec.md` Compiler |
+| [`.agents/skills/dispatch/`](.agents/skills/dispatch/SKILL.md) | **`/dispatch`** — Dynamic `00-scaffold` 0-Token Mechanical Architecture Linter Generator & Parallel Subagent Wave Orchestrator |
+| [`.agents/skills/verify/`](.agents/skills/verify/SKILL.md) | **`/verify`** — Mechanical Linter Gate, Blind-Diff Arbiter, `flash` Browser QA & Online Eval Scorecard |
+| [`.agents/skills/ship/`](.agents/skills/ship/SKILL.md) | **`/ship`** — Path-Scoped Per-Feature Commit & Evidence PR Pipeline |
+| [`.agents/skills/observe/`](.agents/skills/observe/SKILL.md) | **`/observe`** — Closed-Loop Observer Agent (Self-Improving Factory Workflow) |
+| [`.agents/templates/`](.agents/templates/) | Universal Stack-Agnostic Starter Templates (`AGENTS.md.template`, `stack-rules.md.template`, `telemetry.md.template`) |
 | [`scripts/sync-factory.ps1`](scripts/sync-factory.ps1) | Deploys the universal `.agents/` factory engine into any target repository (`scripts/sync-factory.sh` for Bash) |
 | [`scripts/eval-factory.ps1`](scripts/eval-factory.ps1) | Automated 4-Suite Universal Software Factory Integrity Eval (`scripts/eval-factory.sh` for Bash) |
 

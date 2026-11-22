@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # ==============================================================================
 # shikamaru-factory/scripts/eval-factory.sh
 # Validates Universal Closed-Loop Software Factory contracts
@@ -30,13 +30,13 @@ echo "=================================================================="
 echo " SHIKAMARU-FACTORY UNIVERSAL SOFTWARE FACTORY EVAL SUITE (v1.0)"
 echo "=================================================================="
 
-assert_eval "core/rules/factory-protocol.md exists" "[ -f '$REPO_ROOT/core/rules/factory-protocol.md' ]"
+assert_eval ".agents/rules/factory-protocol.md exists" "[ -f '$REPO_ROOT/.agents/rules/factory-protocol.md' ]"
 assert_eval "No hardcoded stacks/ directory exists" "[ ! -d '$REPO_ROOT/stacks' ]"
-assert_eval "core/templates/stack-rules.md.template exists" "[ -f '$REPO_ROOT/core/templates/stack-rules.md.template' ]"
-assert_eval "blueprint unified spec.md.template exists" "[ -f '$REPO_ROOT/core/skills/blueprint/resources/spec.md.template' ]"
+assert_eval ".agents/templates/stack-rules.md.template exists" "[ -f '$REPO_ROOT/.agents/templates/stack-rules.md.template' ]"
+assert_eval "blueprint unified spec.md.template exists" "[ -f '$REPO_ROOT/.agents/skills/blueprint/resources/spec.md.template' ]"
 
 for skill in blueprint dispatch verify ship observe; do
-  assert_eval "core/skills/$skill/SKILL.md exists" "[ -f '$REPO_ROOT/core/skills/$skill/SKILL.md' ]"
+  assert_eval ".agents/skills/$skill/SKILL.md exists" "[ -f '$REPO_ROOT/.agents/skills/$skill/SKILL.md' ]"
 done
 
 echo "=================================================================="

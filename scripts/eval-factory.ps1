@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Shikamaru-Factory Universal Closed-Loop Software Factory Eval Suite (eval-factory.ps1)
   Validates Universal Software Factory contracts across 4 automated evaluation suites:
@@ -45,8 +45,8 @@ Write-Host "==================================================================" 
 # ==============================================================================
 Write-Host "`n[Suite 1] Core Factory Protocol & 5 Closed-Loop Lifecycle Skills" -ForegroundColor Yellow
 
-$ProtocolPath = Join-Path $RepoRoot "core\rules\factory-protocol.md"
-Assert-Eval "Suite 1" "core/rules/factory-protocol.md exists" (Test-Path $ProtocolPath)
+$ProtocolPath = Join-Path $RepoRoot ".agents\rules\factory-protocol.md"
+Assert-Eval "Suite 1" ".agents/rules/factory-protocol.md exists" (Test-Path $ProtocolPath)
 if (Test-Path $ProtocolPath) {
     $Proto = Get-Content $ProtocolPath -Raw
     Assert-Eval "Suite 1" "factory-protocol.md has YAML frontmatter" ($Proto -match "(?s)^---\r?\n.*?\r?\n---")
@@ -65,11 +65,11 @@ if (Test-Path $ProtocolPath) {
 }
 
 foreach ($Skill in @("blueprint", "dispatch", "verify", "ship", "observe")) {
-    $SkillPath = Join-Path $RepoRoot "core\skills\$Skill\SKILL.md"
-    Assert-Eval "Suite 1" "core/skills/$Skill/SKILL.md exists" (Test-Path $SkillPath)
+    $SkillPath = Join-Path $RepoRoot ".agents\skills\$Skill\SKILL.md"
+    Assert-Eval "Suite 1" ".agents/skills/$Skill/SKILL.md exists" (Test-Path $SkillPath)
     if (Test-Path $SkillPath) {
         $Sc = Get-Content $SkillPath -Raw
-        Assert-Eval "Suite 1" "core/skills/$Skill/SKILL.md has valid name & description frontmatter" (
+        Assert-Eval "Suite 1" ".agents/skills/$Skill/SKILL.md has valid name & description frontmatter" (
             ($Sc -match "(?m)^name:\s*$Skill\s*$") -and ($Sc -match "(?m)^description:")
         )
     }
@@ -84,14 +84,14 @@ Assert-Eval "Suite 2" "No hardcoded stacks/ directory exists (100% Universal Sta
     -not (Test-Path (Join-Path $RepoRoot "stacks"))
 )
 
-$StackRulesTpl = Join-Path $RepoRoot "core\templates\stack-rules.md.template"
-Assert-Eval "Suite 2" "core/templates/stack-rules.md.template exists" (Test-Path $StackRulesTpl)
+$StackRulesTpl = Join-Path $RepoRoot ".agents\templates\stack-rules.md.template"
+Assert-Eval "Suite 2" ".agents/templates/stack-rules.md.template exists" (Test-Path $StackRulesTpl)
 if (Test-Path $StackRulesTpl) {
     $RuleLines = (Get-Content $StackRulesTpl).Count
     Assert-Eval "Suite 2" "stack-rules.md.template is ultra-lean (<= 80 lines: $RuleLines)" ($RuleLines -le 80)
 }
 
-$SpecTplPath = Join-Path $RepoRoot "core\skills\blueprint\resources\spec.md.template"
+$SpecTplPath = Join-Path $RepoRoot ".agents\skills\blueprint\resources\spec.md.template"
 Assert-Eval "Suite 2" "blueprint unified resource spec.md.template exists" (Test-Path $SpecTplPath)
 if (Test-Path $SpecTplPath) {
     $SpecLines = (Get-Content $SpecTplPath).Count
@@ -99,8 +99,8 @@ if (Test-Path $SpecTplPath) {
 }
 
 foreach ($RootTpl in @("AGENTS.md.template", "CLAUDE.md.template", "INDEX.md.template", "issues.md.template", "telemetry.md.template")) {
-    $RootTplPath = Join-Path $RepoRoot "core\templates\$RootTpl"
-    Assert-Eval "Suite 2" "core/templates/$RootTpl exists" (Test-Path $RootTplPath)
+    $RootTplPath = Join-Path $RepoRoot ".agents\templates\$RootTpl"
+    Assert-Eval "Suite 2" ".agents/templates/$RootTpl exists" (Test-Path $RootTplPath)
 }
 
 # ==============================================================================
@@ -108,23 +108,23 @@ foreach ($RootTpl in @("AGENTS.md.template", "CLAUDE.md.template", "INDEX.md.tem
 # ==============================================================================
 Write-Host "`n[Suite 3] Dynamic Mechanical Architecture Linter & Workflow Contracts" -ForegroundColor Yellow
 
-$BlueprintContent = Get-Content (Join-Path $RepoRoot "core\skills\blueprint\SKILL.md") -Raw
+$BlueprintContent = Get-Content (Join-Path $RepoRoot ".agents\skills\blueprint\SKILL.md") -Raw
 Assert-Eval "Suite 3" "blueprint auto-discovers stack, tailors stack-rules.md (<= 80 lines), and supports gh issue view" (
     ($BlueprintContent -match "stack-rules\.md") -and ($BlueprintContent -match "gh issue view")
 )
 
-$DispatchContent = Get-Content (Join-Path $RepoRoot "core\skills\dispatch\SKILL.md") -Raw
+$DispatchContent = Get-Content (Join-Path $RepoRoot ".agents\skills\dispatch\SKILL.md") -Raw
 Assert-Eval "Suite 3" "dispatch dynamically generates 0-Token Mechanical Architecture Linter & supports Worktree isolation" (
     ($DispatchContent -match "Dynamically Generate.*0-Token Mechanical Architecture Linter") -and
     ($DispatchContent -match 'Workspace:\s*"share"')
 )
 
-$VerifyContent = Get-Content (Join-Path $RepoRoot "core\skills\verify\SKILL.md") -Raw
+$VerifyContent = Get-Content (Join-Path $RepoRoot ".agents\skills\verify\SKILL.md") -Raw
 Assert-Eval "Suite 3" "verify enforces Mandatory evidence/*.png Hard Gate & Online Run Telemetry Scorecard" (
     ($VerifyContent -match "Hard Gate.*Mandatory.*evidence/\*\.png") -and ($VerifyContent -match "Online Run Telemetry Scorecard")
 )
 
-$ObserveContent = Get-Content (Join-Path $RepoRoot "core\skills\observe\SKILL.md") -Raw
+$ObserveContent = Get-Content (Join-Path $RepoRoot ".agents\skills\observe\SKILL.md") -Raw
 Assert-Eval "Suite 3" "observe prioritizes upgrading 0-Token Mechanical Architecture Linters" (
     $ObserveContent -match "UPGRADE.*MECHANICAL LINTER"
 )
