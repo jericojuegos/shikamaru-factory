@@ -1,0 +1,41 @@
+# 🏭 [PROJECT NAME] — Software Factory Brain (`AGENTS.md`)
+
+**Project:** [Project Name] — [One line description]
+**Stack Pack:** `nextjs-supabase` (Next.js 15+ · React 19 · TypeScript · Supabase · Vercel AI SDK)
+**Architecture Pattern:** Pragmatic Feature-Driven Architecture (`src/features/[domain]/`)
+**Factory Engine:** `shikamaru-factory` (`v1.0` — YYYY-MM-DD)
+
+---
+
+## 🚦 Factory Pipeline State
+
+**Stage:** `blueprinted`
+
+| Stage | Meaning | Next Factory Command |
+| :--- | :--- | :--- |
+| `blueprinted` | Wave Matrix & EARS specs compiled, Wave 0 not deployed yet | Run **`/dispatch 00-scaffold`** (or **`/dispatch Phase 1`**) |
+| `scaffolded` | Base app, CI & 0-Token Mechanical Architecture Linter active | Run **`/dispatch Wave 1`** (or **`/dispatch all`**) |
+| `operating` | Parallel wave execution & online telemetry scoring active | **`/blueprint`** → **`/dispatch`** → **`/verify`** → **`/ship`** → **`/observe`** |
+
+---
+
+## ⚡ Deterministic Mechanical Guardrails (Run After Every Task/Batch)
+
+- **Typecheck, Unit Tests & 0-Token Mechanical Architecture Linter:** `pnpm tsc --noEmit && pnpm test --run`
+- **Production Build Check:** `pnpm build`
+- **Playwright Golden-Path E2E (At Wave Checkpoints):** `pnpm test:e2e`
+
+---
+
+## 🗺️ Factory Context Map (`docs/INDEX.md`) & Closed-Loop Skills (`.agents/skills/`)
+
+| Question / Action | File or Skill |
+| :--- | :--- |
+| What is the Dependency Wave Matrix & `Touches` Isolation Zones? | [`docs/planning/roadmap.md`](docs/planning/roadmap.md) |
+| What is the Online Run Telemetry Scorecard (`Strikes`, `First-Pass %`)? | [`docs/planning/telemetry.md`](docs/planning/telemetry.md) |
+| Compile or expand Wave Matrix & EARS feature specs | **`/blueprint`** ([`.agents/skills/blueprint/SKILL.md`](.agents/skills/blueprint/SKILL.md)) |
+| Dispatch `00-scaffold` or parallel per-feature Wave subagents | **`/dispatch`** ([`.agents/skills/dispatch/SKILL.md`](.agents/skills/dispatch/SKILL.md)) |
+| Run Mechanical Linter, `flash` Browser QA & Online Eval Scorecard | **`/verify`** ([`.agents/skills/verify/SKILL.md`](.agents/skills/verify/SKILL.md)) |
+| Create path-scoped per-feature commits & evidence-backed PRs | **`/ship`** ([`.agents/skills/ship/SKILL.md`](.agents/skills/ship/SKILL.md)) |
+| Harvest strike logs & telemetry into new Mechanical Linter rules | **`/observe`** ([`.agents/skills/observe/SKILL.md`](.agents/skills/observe/SKILL.md)) |
+| What are the Inverse Trust Pyramid & Wave Isolation rules? | [`.agents/rules/factory-protocol.md`](.agents/rules/factory-protocol.md) & [`.agents/rules/stack-rules.md`](.agents/rules/stack-rules.md) |

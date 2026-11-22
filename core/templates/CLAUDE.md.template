@@ -1,0 +1,10 @@
+# 🏭 Claude Code Instructions (`shikamaru-factory`)
+
+Read [`AGENTS.md`](./AGENTS.md), [`docs/INDEX.md`](./docs/INDEX.md), and [`.agents/rules/factory-protocol.md`](./.agents/rules/factory-protocol.md) before executing any task.
+
+## Closed-Loop Software Factory Commands
+- **`/blueprint`** (`.agents/skills/blueprint/SKILL.md`) — Compile Dependency Wave Matrix (`roadmap.md` with disjoint `Touches` Isolation Zones) & deterministic EARS feature specs
+- **`/dispatch`** (`.agents/skills/dispatch/SKILL.md`) — Install `00-scaffold` 0-Token Mechanical Architecture Linter & dispatch parallel per-feature wave subagents (`Wave 1 → Wave N`)
+- **`/verify`** (`.agents/skills/verify/SKILL.md`) — Run Mechanical Architecture Linter, Unit/E2E tests, `flash` Browser QA (`evidence/*.png`), Blind-Diff Arbiter & Online Run Telemetry Scorecard
+- **`/ship`** (`.agents/skills/ship/SKILL.md`) — Create 1 path-scoped commit per verified feature, sync `roadmap.md` & `telemetry.md`, and package evidence PR
+- **`/observe`** (`.agents/skills/observe/SKILL.md`) — Closed-Loop Observer Agent: harvest telemetry & strike traces into new Mechanical Linter rules and golden `.template` files

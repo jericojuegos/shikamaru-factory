@@ -1,0 +1,8 @@
+# 🗺️ Software Factory Context Map (`docs/INDEX.md`)
+
+| Section | Files | Purpose |
+| :--- | :--- | :--- |
+| **1. System Foundation** | `docs/foundation/{prd,architecture,tech-stack,decisions}.md` | Permanent system truths, layer boundaries, and ADRs |
+| **2. Wave & Telemetry Matrix** | `docs/planning/{roadmap,telemetry,issues}.md` | Dependency Wave Matrix (`Touches` Isolation Zones), Online Run Telemetry Scorecard & strike traces |
+| **3. Feature Specs** | `docs/specs/<NN-feature-slug>/{requirements,design,tasks,uat}.md` + `evidence/*.png` | Isolated EARS specs, batch tasks, verification citations & browser proof |
+| **4. Factory Engine** | `.agents/rules/{factory-protocol,stack-rules}.md` + `.agents/skills/{blueprint,dispatch,verify,ship,observe}/` | Always-on mechanical guardrails and 5-stage closed-loop factory skills |

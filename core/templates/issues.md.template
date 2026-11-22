@@ -1,0 +1,7 @@
+# 📓 Factory Strike & Root-Cause Log (`docs/planning/issues.md`)
+
+> Automatically updated whenever an agent hits a strike, mechanical linter failure, or review defect (`factory-protocol.md` Section 5.1) and harvested by **`/observe`**.
+
+| Date | Feature / Wave | Strike / Defect Root Cause | Mechanical Linter / Golden Template Upgrade Applied |
+| :--- | :--- | :--- | :--- |
+| `YYYY-MM-DD` | `00-scaffold` | Factory initialized. | 0-Token Mechanical Architecture Linter installed. |
