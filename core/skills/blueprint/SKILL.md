@@ -1,27 +1,27 @@
 ---
 name: blueprint
 description: >-
-  Compile product requirements or feature tickets into a conflict-free Dependency Wave
-  Matrix (docs/planning/roadmap.md with non-overlapping Touches Isolation Zones) and
-  deterministic EARS specification bundles in docs/specs/<NN-feature-slug>/
-  (requirements.md, design.md, tasks.md, uat.md), or evaluate mid-flight blast radius.
-  Use when initializing a project, adding features, or when the user invokes /blueprint.
+  Compile product requirements, feature tickets, or GitHub Issues (#id) into a conflict-free
+  Dependency Wave Matrix (docs/planning/roadmap.md with non-overlapping Touches Isolation Zones)
+  and a single unified EARS specification file in docs/specs/<NN-feature-slug>/spec.md, or
+  evaluate mid-flight blast radius. Use when initializing a project, adding features, or when
+  the user invokes /blueprint.
 ---
 
-# 📐 Skill: Wave Matrix & EARS Specification Compiler (`/blueprint`)
+# 📐 Skill: Wave Matrix & Unified EARS Spec Compiler (`/blueprint`)
 
-**Purpose:** Autonomous agent swarms fail when two agents edit overlapping files or work from vague requirements. `/blueprint` compiles high-level product goals into a **Dependency Wave Matrix** (`roadmap.md`) with strict **Isolation Zones (`Touches`)** and deterministic **EARS spec bundles** (`docs/specs/<NN-feature-slug>/`).
+**Purpose:** Autonomous agent swarms fail when two agents edit overlapping files or read 4 fragmented spec files that drift out of sync. `/blueprint` compiles product goals into a **Dependency Wave Matrix** (`roadmap.md`) with strict **Isolation Zones (`Touches`)** and **1 unified, zero-drift `docs/specs/<NN-feature-slug>/spec.md` file** per feature.
 
 ---
 
 ## Step 1 — Identify Blueprint Mode
 
-- **Mode A (Full Project Wave Matrix + Starter Specs):** Initialize `docs/foundation/{prd,architecture,tech-stack,decisions}.md`, `docs/planning/{roadmap,telemetry,issues}.md`, `docs/specs/00-scaffold/`, and Wave 1–N feature spec bundles.
-- **Mode B (Compile or Expand a Single Feature Spec):** Create or complete `docs/specs/<NN-feature-slug>/{requirements,design,tasks,uat}.md` using [`./resources/`](./resources/).
+- **Mode A (Full Project Wave Matrix + Starter Specs):** Initialize `docs/foundation/{prd,architecture,tech-stack,decisions}.md`, `docs/planning/{roadmap,telemetry,issues}.md`, `docs/specs/00-scaffold/spec.md`, and Wave 1–N feature `spec.md` files.
+- **Mode B (Compile or Expand a Single Feature Spec):** Create or update `docs/specs/<NN-feature-slug>/spec.md` using [`./resources/spec.md.template`](./resources/spec.md.template).
 - **Mode C (Mid-Flight Blast-Radius Check):** Search the codebase for usages of any modified shared contract (`shared/types/`), DB column, or auth dependency, classify the blast radius (`🟢 ISOLATED`, `🟡 CONTAINED`, `🔴 CASCADING`, `⛔ BREAKING`), and re-sequence affected waves in `roadmap.md`.
 - **Mode D (GitHub Issue Ingestion — `/blueprint #<issue-id>` or Issue URL):**
   - Fetch the GitHub issue directly via `gh issue view <issue-id> --json number,title,body,labels,comments`.
-  - Compile the issue's problem statement and acceptance criteria into a deterministic EARS spec bundle at `docs/specs/<issue-id>-<slug>/{requirements,design,tasks,uat}.md`.
+  - Compile the issue's problem statement and acceptance criteria into a single unified spec at `docs/specs/<issue-id>-<slug>/spec.md`.
   - Assign a non-overlapping `Touches (Isolation Zone)` path and add the row to `docs/planning/roadmap.md` so `/dispatch <issue-id>-<slug>` can build, verify, and open a linked PR (`Closes #<issue-id>`) automatically.
 
 ---
@@ -40,18 +40,13 @@ Every row in `docs/planning/roadmap.md` (**Feature Specs Registry & Dependency W
 
 ---
 
-## Step 3 — Compile the Feature Spec Bundle (`docs/specs/<NN-feature-slug>/`)
+## Step 3 — Compile the Single Unified Feature Spec (`docs/specs/<NN-feature-slug>/spec.md`)
 
-Using the templates in [`./resources/`](./resources/), generate:
-
-1. **`requirements.md`** ([`./resources/requirements.md.template`](./resources/requirements.md.template)):
-   - Assumptions (`A1`), Glossary, User Stories, and numbered **EARS Acceptance Criteria** (`Req 1.1 WHEN ..., THE System SHALL ...`, `Req 1.2 IF ..., THEN THE System SHALL ...`).
-2. **`design.md`** ([`./resources/design.md.template`](./resources/design.md.template)):
-   - Mermaid `flowchart TD` architecture diagram, exact `[NEW]` / `[MODIFY]` file table strictly inside the feature's `Touches` Isolation Zone, Data Models, Error Handling Matrix, and Correctness Invariants (`Property 1`, `Property 2`).
-3. **`tasks.md`** ([`./resources/tasks.md.template`](./resources/tasks.md.template)):
-   - Numbered tasks (`1.1`, `1.2`, `1.3`) with layer tags (`[BE]`, `[FE]`, `[E2E]`, `[REVIEW]`), coupled `⚡ BATCH` groups, mandatory Tier 1 unit tests (`1.3`), and atomic `[REVIEW]` checkpoint gates.
-4. **`uat.md`** ([`./resources/uat.md.template`](./resources/uat.md.template)):
-   - Level 1 (Mechanical Linter + Build + Unit/E2E Tests), Level 2 (EARS Functional Evidence Table), Level 3 (Autonomous Browser QA `evidence/*.png`), and the **Online Run Telemetry Scorecard** header.
+Using [`./resources/spec.md.template`](./resources/spec.md.template), generate **one** cohesive `docs/specs/<NN-feature-slug>/spec.md` (`~80–120` lines) containing all 4 sections:
+1. **Section 1 — EARS Requirements & Invariants:** Assumptions (`A1`), Non-Goals, numbered EARS criteria (`Req 1.1..N`), and unit-test invariants (`Property 1` happy path, `Property 2` boundary rejection).
+2. **Section 2 — Technical Design & File Placement:** Mermaid `flowchart TD` data flow and exact `[NEW]` / `[MODIFY]` file table strictly inside the feature's `Touches` Isolation Zone.
+3. **Section 3 — Implementation Batches (`/dispatch`):** Coupled `⚡ BATCH` task groups with mandatory Tier 1 unit tests (`1.3`) and `[REVIEW]` Mechanical Linter checkpoints.
+4. **Section 4 — Verification Evidence & Online Run Telemetry (`/verify`):** UAT Evidence table (`test:line` + `./evidence/*.png`) and the Online Telemetry line.
 
 ---
 

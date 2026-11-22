@@ -15,7 +15,7 @@ description: >-
 
 ## Step 1 — Pre-Ship Gate Check
 
-1. Confirm `docs/specs/<NN-feature-slug>/uat.md` has `100%` of its EARS rows marked `[x]` with populated `Evidence / Proof` citations (and `docs/specs/<NN-feature-slug>/evidence/*.png` exists for any UI feature).
+1. Confirm `docs/specs/<NN-feature-slug>/spec.md` (Section 4) has `100%` of its EARS rows marked `[x]` with populated `Evidence / Proof` citations (and `docs/specs/<NN-feature-slug>/evidence/*.png` exists for any UI feature).
 2. Confirm the **Online Run Telemetry Scorecard** row for `<NN-feature-slug>` has been appended to `docs/planning/telemetry.md`.
 
 ---

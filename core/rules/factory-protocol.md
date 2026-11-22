@@ -19,10 +19,8 @@ To prevent Git merge collisions when 2–30+ parallel agents execute concurrentl
    - `telemetry.md` — **Online Run Telemetry Scorecard** tracking every feature run (`Attempts (1..3)`, `Strikes Used`, `Mechanical Linter Violations`, `Evidence Pass %`, `Model Tier Used`).
    - `issues.md` — Agent failure traces & strike root-cause log consumed by `/observe`.
 3. **Isolated Feature Specs (`docs/specs/<NN-feature-slug>/`):**
-   - `requirements.md` — Assumptions (`A1`), Glossary, User Stories, and numbered **EARS Acceptance Criteria** (`Req 1.1`, `Req 1.2`).
-   - `design.md` — Mermaid data flow, exact `[NEW]` / `[MODIFY]` file table within the assigned `Touches` Isolation Zone, Data Models, Error Matrix, and Correctness Properties (`Property 1`, `Property 2`).
-   - `tasks.md` — Numbered tasks (`1.1`, `1.2`), `⚡ BATCH` coupled groups, checkpoint gates, and Activity Log.
-   - `uat.md` — Deterministic Level 1–3 verification checklist with mandatory `Evidence / Proof` citations (`test:line` + `./evidence/*.png`).
+   - `spec.md` — **Single Unified Feature Spec (`~80` lines):** Combines numbered **EARS Acceptance Criteria** (`Req 1.1..N`), Correctness Properties (`Property 1`, `Property 2`), Mermaid architecture flow, exact `[NEW]` / `[MODIFY]` files inside `Touches`, coupled `⚡ BATCH` implementation tasks, the UAT Evidence Table, and the Online Telemetry score in **1 zero-drift file**.
+   - `evidence/*.png` — Real rendered browser proof screenshots captured by Playwright or `flash` Browser QA during `/verify`.
 4. **Factory Engine (`.agents/`):**
    - `.agents/rules/` — Always-on guardrails (`factory-protocol.md` + `stack-rules.md`, strictly `<= 80` lines)
    - `.agents/skills/` — 5 Closed-Loop Factory Skills:

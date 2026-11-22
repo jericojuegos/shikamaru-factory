@@ -1,0 +1,61 @@
+# 📐 Feature Spec: [Feature Name] (`[NN-feature-slug]`)
+
+> **Wave:** `Wave [W]` · **Depends On:** `[00-scaffold / None]` · **Touches (Strict Isolation Zone):** `[list disjoint directories]`  
+> **Model Tier:** `[Frontier | Fast]` · **Branch:** `feat/[NN-feature-slug]` · **Status:** `[ ]` Queued
+
+---
+
+## 1. EARS Requirements & Invariants
+
+- **Assumptions:** `A1:` `[Confirmed assumption]` · **Non-Goals:** `[Explicitly excluded scope]`
+- **`Req 1.1` (Happy Path):** WHEN `[trigger]`, THE System SHALL `[deterministic outcome]`.
+- **`Req 1.2` (Persistence & Auth):** WHEN `[authenticated request arrives]`, THE System SHALL `[validate schema and persist state]`.
+- **`Req 1.3` (Boundary Rejection):** IF `[invalid or unauthorized input arrives]`, THEN THE System SHALL `[reject with HTTP 400/401/422, write zero DB records, and preserve client input]`.
+- **Correctness Properties (Tested in Task `1.3`):**
+  - **`Property 1`:** Valid payloads satisfy `Req 1.1–1.2`.
+  - **`Property 2`:** Invalid/unauthorized payloads satisfy `Req 1.3` with zero partial writes.
+
+---
+
+## 2. Technical Design & File Placement (`Touches` Zone Only)
+
+```mermaid
+flowchart TD
+    Client["UI / Route Entrypoint"] --> Handler["Server Action / Route Handler\n(Auth + Schema Validation)"]
+    Handler --> Service["Domain Service / Repository"]
+    Service --> DB[("Database (RLS / Prepared SQL)")]
+```
+
+| Action | Exact File Path (Must stay inside `Touches` Zone) | Layer | Validates |
+| :--- | :--- | :--- | :--- |
+| `[NEW]` | `[e.g., src/features/<domain>/schemas.ts]` | `[BE]` | `Req 1.1, 1.3` |
+| `[NEW]` | `[e.g., src/features/<domain>/__tests__/<feature>.test.ts]` | `[BE]` | `Property 1, 2` |
+| `[NEW]` | `[e.g., src/features/<domain>/components/<View>.tsx]` | `[FE]` | `Req 1.1, 1.2` |
+
+---
+
+## 3. Implementation Batches (`/dispatch`)
+
+### Batch 1 — Domain, Server Logic & Unit Tests (`⚡ BATCH`)
+- [ ] **1.1** `[BE]` Create schemas/types and validation in `[exact/file/path]` (_Req 1.1, 1.3_)
+- [ ] **1.2** `[BE]` Implement server handler/service in `[exact/file/path]` (_Req 1.2, 1.3_)
+- [ ] **1.3** `[BE]` Write & run unit/invariant tests (`Property 1` & `Property 2`) in `[exact/test/path]`
+- [ ] **1.4** `[REVIEW]` **Mechanical Linter & Unit Checkpoint:** Run `pnpm tsc --noEmit && pnpm test --run` (or `uv run pytest` / `vendor/bin/phpunit`) — `0` errors & `0` `architecture.test.*` violations (atomic commit)
+
+### Batch 2 — UI / Delivery Adapter & E2E (`⚡ BATCH`)
+- [ ] **2.1** `[FE]` Build modular UI/view (`<= 300` lines) & wire state in `[exact/file/path]` (_Req 1.1, 1.2_)
+- [ ]* **2.2** `[E2E]` Write Playwright Golden-Path E2E test in `e2e/[feature-slug].spec.ts`
+- [ ] **2.3** `[REVIEW]` **Final Build Checkpoint:** Run full build & hand off to **`/verify`** & **`/ship`**
+
+---
+
+## 4. Verification Evidence & Online Run Telemetry (`/verify`)
+
+> **Hard Gate:** Every row MUST cite an automated test (`file:line`) or browser screenshot (`./evidence/*.png`).
+
+| Check ID | Req Ref | Scenario | Evidence / Proof (`test:line` or `./evidence/*.png`) | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **UAT-1.1** | `Req 1.1, 1.2` | Happy-path execution & persistence | `[e.g., feature.test.ts:L18 PASS + ./evidence/01-happy.png]` | `[ ]` |
+| **UAT-1.3** | `Req 1.3` | Invalid / unauthorized rejection | `[e.g., feature.test.ts:L42 PASS (HTTP 422/401)]` | `[ ]` |
+
+- **Online Telemetry (Synced to `docs/planning/telemetry.md`):** `First-Pass: [YES/NO] · Strikes: [0/3] · Mechanical Linter Violations: [0] · Evidence Coverage: [100%]`

@@ -32,7 +32,7 @@ description: >-
 
 1. **🚫 Hard Gate — Mandatory `docs/specs/<NN-feature-slug>/evidence/*.png` for UI / Admin / Endpoint Features:**
    - Never use the human as a first-pass QA tester. Whenever UI views, components, forms, or interactive routes are touched, drive the real application in a browser (via Playwright `page.screenshot()` or the `flash` `browser` subagent), verify zero `console.error` or `4xx/5xx` failures, self-heal any runtime defects, and save proof screenshots to `docs/specs/<NN-feature-slug>/evidence/*.png`.
-2. Populate every row of the **`Evidence / Proof`** column in `docs/specs/<NN-feature-slug>/uat.md` with exact unit test citations (`feature.test.ts:L24 PASS`) and browser screenshot paths (`./evidence/01-happy-path.png`).
+2. Populate every row of the **`Evidence / Proof`** column in `docs/specs/<NN-feature-slug>/spec.md` (Section 4) with exact unit test citations (`feature.test.ts:L24 PASS`) and browser screenshot paths (`./evidence/01-happy-path.png`).
 
 ---
 

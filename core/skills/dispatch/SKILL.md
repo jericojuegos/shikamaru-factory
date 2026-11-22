@@ -49,10 +49,10 @@ Before dispatching any `01+` feature wave, check `00-scaffold` in `docs/planning
    - For each feature in the active Wave, spawn a fresh worker subagent with this exact scoped contract:
      ```text
      Execute feature `<NN-feature-slug>` autonomously end-to-end:
-     1. Read `AGENTS.md`, `docs/foundation/`, and `docs/specs/<NN-feature-slug>/`.
-     2. If `design.md` or `uat.md` is missing, run `.agents/skills/blueprint/SKILL.md` (Mode B) first.
-     3. Implement all tasks and unit/invariant tests in `docs/specs/<NN-feature-slug>/tasks.md` using `.agents/skills/dispatch/examples/`.
-     4. Run `.agents/skills/verify/SKILL.md` (including the 0-token Mechanical Architecture Linter and Online Run Telemetry scoring) and update `docs/specs/<NN-feature-slug>/uat.md`.
+     1. Read `AGENTS.md`, `docs/foundation/`, and `docs/specs/<NN-feature-slug>/spec.md`.
+     2. If `spec.md` is missing, run `.agents/skills/blueprint/SKILL.md` (Mode B) first.
+     3. Implement all tasks and unit/invariant tests in `docs/specs/<NN-feature-slug>/spec.md` (Section 3) using `.agents/skills/dispatch/examples/`.
+     4. Run `.agents/skills/verify/SKILL.md` (including the 0-token Mechanical Architecture Linter and Online Run Telemetry scoring) and update `docs/specs/<NN-feature-slug>/spec.md` (Section 4).
      5. STRICT WAVE ISOLATION RULE: Only create or modify files inside `docs/specs/<NN-feature-slug>/` and your assigned `Touches` zone (`<Touches>`). Do NOT edit `docs/planning/roadmap.md` and do NOT run `git add` or `git commit` inside a subagent.
      ```
 4. **Inter-Wave Root Checkpoint, Telemetry Sync & Path-Scoped Commits:**

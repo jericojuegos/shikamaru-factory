@@ -129,13 +129,15 @@ Assert-Eval "Suite 2" "wp-hexagonal has 0-token Mechanical Architecture Linter (
 )
 
 # ==============================================================================
-# SUITE 3: Blueprint EARS Specification & Telemetry Templates
+# SUITE 3: Blueprint Unified EARS Spec & Telemetry Templates
 # ==============================================================================
-Write-Host "`n[Suite 3] Blueprint EARS Specification & Telemetry Templates" -ForegroundColor Yellow
+Write-Host "`n[Suite 3] Blueprint Unified EARS Spec & Telemetry Templates" -ForegroundColor Yellow
 
-foreach ($Tpl in @("requirements.md.template", "design.md.template", "tasks.md.template", "uat.md.template")) {
-    $TplPath = Join-Path $RepoRoot "core\skills\blueprint\resources\$Tpl"
-    Assert-Eval "Suite 3" "blueprint resource $Tpl exists" (Test-Path $TplPath)
+$SpecTplPath = Join-Path $RepoRoot "core\skills\blueprint\resources\spec.md.template"
+Assert-Eval "Suite 3" "blueprint unified resource spec.md.template exists" (Test-Path $SpecTplPath)
+if (Test-Path $SpecTplPath) {
+    $SpecLines = (Get-Content $SpecTplPath).Count
+    Assert-Eval "Suite 3" "spec.md.template is ultra-lean (<= 100 lines: $SpecLines)" ($SpecLines -le 100)
 }
 
 foreach ($RootTpl in @("CLAUDE.md.template", "INDEX.md.template", "issues.md.template", "telemetry.md.template")) {

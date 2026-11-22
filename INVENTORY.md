@@ -27,7 +27,7 @@
 
 | Slash Command | Skill Folder | Bundled Resources / Templates | Purpose |
 |---------------|--------------|-------------------------------|---------|
-| **`/blueprint`** | `core/skills/blueprint/SKILL.md` | `resources/{requirements,design,tasks,uat}.md.template` | **Wave Matrix & EARS Spec Compiler:** Decomposes product goals or tickets into a conflict-free **Dependency Wave Matrix** (`roadmap.md` with non-overlapping `Touches` Isolation Zones) and deterministic EARS spec bundles |
+| **`/blueprint`** | `core/skills/blueprint/SKILL.md` | `resources/spec.md.template` | **Wave Matrix & Unified EARS Spec Compiler:** Decomposes product goals or GitHub Issues (`#<id>`) into a conflict-free **Dependency Wave Matrix** (`roadmap.md` with non-overlapping `Touches` Isolation Zones) and 1 unified `docs/specs/<NN-feature>/spec.md` per feature |
 | **`/dispatch`** | `core/skills/dispatch/SKILL.md` | `examples/*` *(injected per stack)* | **Autonomous Wave Fleet Dispatcher:** Executes `00-scaffold` (installing CI + the **0-Token Mechanical Architecture Linter**) and spawns fresh per-feature subagents wave-by-wave (`Wave 1 → Wave N`) in parallel without context bloat |
 | **`/verify`** | `core/skills/verify/SKILL.md` | — | **Mechanical Audit & Online Eval Scorer:** Runs the 0-token Mechanical Architecture Linter, Unit/E2E tests, headless `flash` Browser QA (`evidence/*.png`), Fresh-Context Blind Diff Arbiter, and records the **Online Run Telemetry Scorecard** (`docs/planning/telemetry.md`) |
 | **`/ship`** | `core/skills/ship/SKILL.md` | — | **Automated Commit & PR Pipeline:** Creates 1 path-scoped commit per verified feature, updates the Wave Matrix in `roadmap.md`, and generates an evidence-backed PR with embedded telemetry |
