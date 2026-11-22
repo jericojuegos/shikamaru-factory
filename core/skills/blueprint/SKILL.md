@@ -19,6 +19,10 @@ description: >-
 - **Mode A (Full Project Wave Matrix + Starter Specs):** Initialize `docs/foundation/{prd,architecture,tech-stack,decisions}.md`, `docs/planning/{roadmap,telemetry,issues}.md`, `docs/specs/00-scaffold/`, and Wave 1–N feature spec bundles.
 - **Mode B (Compile or Expand a Single Feature Spec):** Create or complete `docs/specs/<NN-feature-slug>/{requirements,design,tasks,uat}.md` using [`./resources/`](./resources/).
 - **Mode C (Mid-Flight Blast-Radius Check):** Search the codebase for usages of any modified shared contract (`shared/types/`), DB column, or auth dependency, classify the blast radius (`🟢 ISOLATED`, `🟡 CONTAINED`, `🔴 CASCADING`, `⛔ BREAKING`), and re-sequence affected waves in `roadmap.md`.
+- **Mode D (GitHub Issue Ingestion — `/blueprint #<issue-id>` or Issue URL):**
+  - Fetch the GitHub issue directly via `gh issue view <issue-id> --json number,title,body,labels,comments`.
+  - Compile the issue's problem statement and acceptance criteria into a deterministic EARS spec bundle at `docs/specs/<issue-id>-<slug>/{requirements,design,tasks,uat}.md`.
+  - Assign a non-overlapping `Touches (Isolation Zone)` path and add the row to `docs/planning/roadmap.md` so `/dispatch <issue-id>-<slug>` can build, verify, and open a linked PR (`Closes #<issue-id>`) automatically.
 
 ---
 

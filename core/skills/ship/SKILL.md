@@ -38,12 +38,14 @@ git commit -m "feat(<NN-feature-slug>): <concise summary> (Req 1.1-X.Y)"
 
 ---
 
-## Step 4 — Output Evidence-Backed PR & Telemetry Summary
+## Step 4 — Output Evidence-Backed PR & Telemetry Summary (With Optional `gh pr create`)
+
+If the feature was ingested from a GitHub Issue (`/blueprint #<issue-id>`) or when pushing a feature branch for review, include `Closes #<issue-id>` in the commit/PR body (and run `gh pr create --title "feat(<NN-feature-slug>): <title>" --body "<Evidence & Telemetry Summary>"` when requested or on team/CI-protected repos):
 
 ```markdown
 ## 🚢 Shipped: `<NN-feature-slug>` — [Feature Title]
 
-- **Branch / Commit:** `feat/<NN-feature-slug>` (`<commit-hash>`)
+- **Branch / Commit:** `feat/<NN-feature-slug>` (`<commit-hash>`) · **Closes:** `[#<issue-id> / N/A]`
 - **Touches (Isolation Zone):** `<list of directories>`
 - **Verification Proof:** [`docs/specs/<NN-feature-slug>/uat.md`](docs/specs/<NN-feature-slug>/uat.md) + `evidence/*.png`
 - **Online Telemetry:** `Strikes: [0/3] · First-Pass: [YES/NO] · Mechanical Violations: 0 · Evidence: 100%`

@@ -86,6 +86,16 @@ Assert-Eval "Suite 1" "core/skills/observe/SKILL.md prioritizes upgrading 0-Toke
     $ObserveContent -match "UPGRADE.*MECHANICAL LINTER"
 )
 
+$BlueprintContent = Get-Content (Join-Path $RepoRoot "core\skills\blueprint\SKILL.md") -Raw
+Assert-Eval "Suite 1" "core/skills/blueprint/SKILL.md supports GitHub Issue Ingestion (gh issue view)" (
+    $BlueprintContent -match "gh issue view"
+)
+
+$DispatchContent = Get-Content (Join-Path $RepoRoot "core\skills\dispatch\SKILL.md") -Raw
+Assert-Eval "Suite 1" "core/skills/dispatch/SKILL.md supports Git Worktree / Workspace: share parallel isolation" (
+    ($DispatchContent -match 'Workspace:\s*"share"') -and ($DispatchContent -match "worktree")
+)
+
 # ==============================================================================
 # SUITE 2: Stack Pack Structural, <= 80-Line Rule Cap & Mechanical Linters
 # ==============================================================================

@@ -40,8 +40,13 @@ Before dispatching any `01+` feature wave, check `00-scaffold` in `docs/planning
 2. **Select Unblocked Same-Wave Features:**
    - Read `docs/planning/roadmap.md` and select all features in the current `Wave` whose `Depends On` prerequisites are `[x]`.
    - Verify their `Touches (Isolation Zone)` paths are disjoint, and mark their rows `[>]` in `roadmap.md`.
-3. **Spawn Parallel Per-Feature Subagents (`invoke_subagent` / `task` tool):**
-   - For each feature in the active Wave, spawn a fresh worker subagent (`invoke_subagent` with `TypeName: "self"` in Antigravity, or parallel `task` tool calls in Claude Code / Codex / OpenCode) with this exact scoped contract:
+3. **Spawn Parallel Per-Feature Subagents (`invoke_subagent` / `task` tool) with Worktree / Isolation-Zone Safety:**
+   - **Choose the Isolation Strategy Based on Wave Topology:**
+     - **Strategy 1 — Disjoint `Touches` Isolation Zones (Default Fast Path in Shared Workspace):** When same-wave features have 100% non-overlapping `Touches` directories, spawn subagents with `Workspace: "inherit"` (Antigravity) or standard parallel `task` tool calls (Claude Code / Codex / OpenCode), and run `pnpm build` / `pnpm test:e2e` once at the Inter-Wave Root Checkpoint.
+     - **Strategy 2 — Physical Git Worktree Isolation (`--worktree` or `Workspace: "share"`):** When parallel agents need to switch branches independently, run concurrent full builds/migrations, or touch overlapping config files:
+       - **In Google Antigravity:** Pass **`Workspace: "share"`** to `invoke_subagent` (creates a native shared-repository worktree per subagent).
+       - **In Claude Code / CLI Harnesses:** Use **`isolation: worktree`** (or `git worktree add ../wt-<NN-feature-slug> -b feat/<NN-feature-slug>`) so each subagent builds and tests in its own isolated working tree on disk before the Wave Coordinator merges the verified branch.
+   - For each feature in the active Wave, spawn a fresh worker subagent with this exact scoped contract:
      ```text
      Execute feature `<NN-feature-slug>` autonomously end-to-end:
      1. Read `AGENTS.md`, `docs/foundation/`, and `docs/specs/<NN-feature-slug>/`.
