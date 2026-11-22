@@ -21,7 +21,7 @@ To prevent Git merge collisions when 2–30+ parallel agents execute concurrentl
 3. **Isolated Feature Specs (`docs/specs/<NN-feature-slug>/`):**
    - `requirements.md` — Assumptions (`A1`), Glossary, User Stories, and numbered **EARS Acceptance Criteria** (`Req 1.1`, `Req 1.2`).
    - `design.md` — Mermaid data flow, exact `[NEW]` / `[MODIFY]` file table within the assigned `Touches` Isolation Zone, Data Models, Error Matrix, and Correctness Properties (`Property 1`, `Property 2`).
-   - `tasks.md` — Numbered tasks (`1.1`, `1.2`), `⚡ BATCH` coupled groups, machine-readable `waves` JSON dependency graph, and Activity Log.
+   - `tasks.md` — Numbered tasks (`1.1`, `1.2`), `⚡ BATCH` coupled groups, checkpoint gates, and Activity Log.
    - `uat.md` — Deterministic Level 1–3 verification checklist with mandatory `Evidence / Proof` citations (`test:line` + `./evidence/*.png`).
 4. **Factory Engine (`.agents/`):**
    - `.agents/rules/` — Always-on guardrails (`factory-protocol.md` + `stack-rules.md`, strictly `<= 80` lines)
@@ -59,7 +59,7 @@ Treat models and agent harnesses as swappable variables:
 
 | Model Tier | When to Route | Execution Rules |
 | :--- | :--- | :--- |
-| **A. Fast / Low-Cost Mode** *(Flash / Lite / Haiku — Default for Atomic Tasks & Browser QA)* | Isolated sub-tasks (`1.1`, `1.2`), Level 3 Browser QA walkthroughs (`evidence/*.png`), and deterministic test fixes. | **Strict Atomic Mode:** Execute **1 sub-task at a time**, load at most **4 files** into context (`AGENTS.md`, `design.md`, `tasks.md`, target file), copy from `.agents/skills/dispatch/examples/`, and run terminal verification after every step. |
+| **A. Fast / Low-Cost Mode** *(Flash / Lite / Haiku — Default for Atomic Tasks & Browser QA)* | Isolated sub-tasks (`1.1`, `1.2`), Level 3 Browser QA walkthroughs (`evidence/*.png`), and deterministic test fixes. | **Strict Atomic Mode:** Execute **1 sub-task at a time**, scope context strictly to the feature's `Touches` Isolation Zone + `docs/specs/<NN-feature-slug>/`, copy from `.agents/skills/dispatch/examples/`, and run terminal verification after every step. |
 | **B. Frontier Batch Mode** *(Gemini Pro/Argon, Claude Opus/Sonnet, Codex/o3)* | Coupled `⚡ BATCH` groups (schema + route handler + UI component), `/blueprint` wave architecture, and Blind-Diff Arbiter reviews. | **Coupled Batch Mode:** Declare `"Executing coupled batch: [task IDs]"`, implement coupled files together within the feature's `Touches` Isolation Zone, and run full verification (`build` + `typecheck` + `tests` + `architecture.test.*`). |
 
 ---

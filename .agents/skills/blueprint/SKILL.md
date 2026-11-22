@@ -45,7 +45,7 @@ Using the templates in [`./resources/`](./resources/), generate:
 2. **`design.md`** ([`./resources/design.md.template`](./resources/design.md.template)):
    - Mermaid `flowchart TD` architecture diagram, exact `[NEW]` / `[MODIFY]` file table strictly inside the feature's `Touches` Isolation Zone, Data Models, Error Handling Matrix, and Correctness Invariants (`Property 1`, `Property 2`).
 3. **`tasks.md`** ([`./resources/tasks.md.template`](./resources/tasks.md.template)):
-   - Numbered tasks (`1.1`, `1.2`, `1.3`) with layer tags (`[BE]`, `[FE]`, `[E2E]`, `[REVIEW]`), coupled `⚡ BATCH` groups, mandatory Tier 1 unit tests (`1.3`), and the machine-readable `## 🔀 Task Dependency Graph` JSON block.
+   - Numbered tasks (`1.1`, `1.2`, `1.3`) with layer tags (`[BE]`, `[FE]`, `[E2E]`, `[REVIEW]`), coupled `⚡ BATCH` groups, mandatory Tier 1 unit tests (`1.3`), and atomic `[REVIEW]` checkpoint gates.
 4. **`uat.md`** ([`./resources/uat.md.template`](./resources/uat.md.template)):
    - Level 1 (Mechanical Linter + Build + Unit/E2E Tests), Level 2 (EARS Functional Evidence Table), Level 3 (Autonomous Browser QA `evidence/*.png`), and the **Online Run Telemetry Scorecard** header.
 
