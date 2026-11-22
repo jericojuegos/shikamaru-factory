@@ -47,31 +47,28 @@ flowchart LR
 
 | Path | Purpose |
 | :--- | :--- |
-| [`INVENTORY.md`](INVENTORY.md) | **Single Source of Truth** catalog of active stack packs, factory skills, mechanical linters, and golden templates |
 | [`core/rules/factory-protocol.md`](core/rules/factory-protocol.md) | Always-on Factory Guardrails: Inverse Trust Pyramid, Model-Tier Routing, Wave Isolation, 3-Strike Telemetry, Arbiter Gate |
-| [`core/skills/blueprint/`](core/skills/blueprint/SKILL.md) | **`/blueprint`** — Wave Matrix & EARS Specification Compiler |
-| [`core/skills/dispatch/`](core/skills/dispatch/SKILL.md) | **`/dispatch`** — Parallel Subagent Wave Orchestrator & `00-scaffold` Mechanical Linter Installer |
+| [`core/skills/blueprint/`](core/skills/blueprint/SKILL.md) | **`/blueprint`** — Universal Stack Auto-Discovery, `stack-rules.md` (`<= 80` lines) Tailoring, Wave Matrix & Unified `spec.md` Compiler |
+| [`core/skills/dispatch/`](core/skills/dispatch/SKILL.md) | **`/dispatch`** — Dynamic `00-scaffold` 0-Token Mechanical Architecture Linter Generator & Parallel Subagent Wave Orchestrator |
 | [`core/skills/verify/`](core/skills/verify/SKILL.md) | **`/verify`** — Mechanical Linter Gate, Blind-Diff Arbiter, `flash` Browser QA & Online Eval Scorecard |
 | [`core/skills/ship/`](core/skills/ship/SKILL.md) | **`/ship`** — Path-Scoped Per-Feature Commit & Evidence PR Pipeline |
 | [`core/skills/observe/`](core/skills/observe/SKILL.md) | **`/observe`** — Closed-Loop Observer Agent (Self-Improving Factory Workflow) |
-| [`stacks/nextjs-supabase/`](stacks/nextjs-supabase/) | Next.js 15+ · React 19 · TypeScript · Supabase · Vercel AI SDK stack pack (`v1.0`) |
-| [`stacks/python-fastapi/`](stacks/python-fastapi/) | Python 3.12+ · `uv` · FastAPI · Pydantic v2 · Pytest stack pack (`v1.0`) |
-| [`stacks/wp-hexagonal/`](stacks/wp-hexagonal/) | WordPress Hexagonal Modular Monolith (PSR-4, Ports & Adapters, Pure Domain, React/TS Admin) stack pack (`v1.0`) |
-| [`scripts/sync-factory.ps1`](scripts/sync-factory.ps1) | Deploys the `.agents/` factory engine into any target repository (`scripts/sync-factory.sh` for Bash) |
-| [`scripts/eval-factory.ps1`](scripts/eval-factory.ps1) | Automated 5-Suite Software Factory Integrity Eval (`scripts/eval-factory.sh` for Bash) |
+| [`core/templates/`](core/templates/) | Universal Stack-Agnostic Starter Templates (`AGENTS.md.template`, `stack-rules.md.template`, `telemetry.md.template`) |
+| [`scripts/sync-factory.ps1`](scripts/sync-factory.ps1) | Deploys the universal `.agents/` factory engine into any target repository (`scripts/sync-factory.sh` for Bash) |
+| [`scripts/eval-factory.ps1`](scripts/eval-factory.ps1) | Automated 4-Suite Universal Software Factory Integrity Eval (`scripts/eval-factory.sh` for Bash) |
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Deploy the Factory Engine into a Target Repository
+### 1. Deploy the Universal Factory Engine into Any Repository (Any Tech Stack)
 ```powershell
 # PowerShell (Windows)
-.\scripts\sync-factory.ps1 -ProjectPath "..\my-autonomous-app" -Stack "nextjs-supabase"
+.\scripts\sync-factory.ps1 -ProjectPath "..\my-autonomous-app"
 ```
 ```bash
 # Bash (macOS / Linux)
-bash scripts/sync-factory.sh ../my-autonomous-app nextjs-supabase
+bash scripts/sync-factory.sh ../my-autonomous-app
 ```
 
 ### 2. Run the Closed-Loop Factory Lifecycle

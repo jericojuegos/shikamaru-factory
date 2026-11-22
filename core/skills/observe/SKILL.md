@@ -28,15 +28,15 @@ Inspect the target project (if `<project-path>` is passed) and `shikamaru-factor
 
 Always prefer pushing learnings as **far down the Inverse Trust Pyramid as possible**:
 
-1. **Priority 1 — `[UPGRADE — MECHANICAL LINTER]` (`architecture.test.ts.template`, `test_architecture.py.template`, `HexagonalArchitectureTest.php.template`):**
-   - *Question:* Can this mistake or anti-pattern be caught in `< 50ms` by a 0-token regex/AST/filesystem assertion in the Mechanical Architecture Linter?
-   - *Action:* Add a deterministic test case to the stack's Mechanical Architecture Linter template so **zero LLM tokens** are ever wasted on that mistake again!
-2. **Priority 2 — `[EXTRACT — GOLDEN TEMPLATE]` (`stacks/<stack>/skills/dispatch/examples/*.template`):**
-   - *Question:* Did the project build a verified, reusable plumbing pattern (e.g., webhook verifier, chunked state machine, RLS policy, AI eval harness) that future agents can copy?
-   - *Action:* Strip project-specific names and extract a generalized `.template` file into `stacks/<stack>/skills/dispatch/examples/`.
-3. **Priority 3 — `[REFINE — ULTRA-LEAN STACK RULE]` (`stacks/<stack>/rules/stack-rules.md`):**
+1. **Priority 1 — `[UPGRADE — MECHANICAL LINTER]` (`architecture.test.*` in Target Repo):**
+   - *Question:* Can this mistake or anti-pattern be caught in `< 50ms` by a 0-token regex/AST/filesystem assertion in the project's Mechanical Architecture Linter (`architecture.test.ts`, `test_architecture.py`, `ArchitectureTest.php`, etc.)?
+   - *Action:* Add a deterministic test case to the repo's Mechanical Architecture Linter so **zero LLM tokens** are ever wasted on that mistake again!
+2. **Priority 2 — `[EXTRACT — GOLDEN TEMPLATE]` (`.agents/skills/dispatch/examples/*.template`):**
+   - *Question:* Did the project build a verified, reusable plumbing pattern (e.g., webhook verifier, auth guard, state machine, eval harness) that future waves can copy?
+   - *Action:* Extract a generalized `.template` file into `.agents/skills/dispatch/examples/`.
+3. **Priority 3 — `[REFINE — ULTRA-LEAN STACK RULE]` (`.agents/rules/stack-rules.md`):**
    - *Question:* Is this a high-level framework rule that cannot be expressed in a mechanical linter or template?
-   - *Hard Constraint:* `stacks/<stack>/rules/stack-rules.md` **MUST remain `<= 80` lines** (enforced by `eval-factory`). Merge concisely into existing bullets.
+   - *Hard Constraint:* `.agents/rules/stack-rules.md` **MUST remain `<= 80` lines**. Merge concisely into existing bullets.
 
 ---
 

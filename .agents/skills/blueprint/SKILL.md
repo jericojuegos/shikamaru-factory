@@ -14,15 +14,23 @@ description: >-
 
 ---
 
-## Step 1 — Identify Blueprint Mode
+## Step 1 — Identify Blueprint Mode & Auto-Discover / Tailor `.agents/rules/stack-rules.md` (`<= 80` Lines)
 
-- **Mode A (Full Project Wave Matrix + Starter Specs):** Initialize `docs/foundation/{prd,architecture,tech-stack,decisions}.md`, `docs/planning/{roadmap,telemetry,issues}.md`, `docs/specs/00-scaffold/spec.md`, and Wave 1–N feature `spec.md` files.
-- **Mode B (Compile or Expand a Single Feature Spec):** Create or update `docs/specs/<NN-feature-slug>/spec.md` using [`./resources/spec.md.template`](./resources/spec.md.template).
-- **Mode C (Mid-Flight Blast-Radius Check):** Search the codebase for usages of any modified shared contract (`shared/types/`), DB column, or auth dependency, classify the blast radius (`🟢 ISOLATED`, `🟡 CONTAINED`, `🔴 CASCADING`, `⛔ BREAKING`), and re-sequence affected waves in `roadmap.md`.
-- **Mode D (GitHub Issue Ingestion — `/blueprint #<issue-id>` or Issue URL):**
-  - Fetch the GitHub issue directly via `gh issue view <issue-id> --json number,title,body,labels,comments`.
-  - Compile the issue's problem statement and acceptance criteria into a single unified spec at `docs/specs/<issue-id>-<slug>/spec.md`.
-  - Assign a non-overlapping `Touches (Isolation Zone)` path and add the row to `docs/planning/roadmap.md` so `/dispatch <issue-id>-<slug>` can build, verify, and open a linked PR (`Closes #<issue-id>`) automatically.
+1. **Auto-Discover or Select the Tech Stack (Works on Any Language/Framework):**
+   - **If Existing / Brownfield Repo:** Scan repo manifests (`package.json`, `pyproject.toml`, `composer.json`, `go.mod`, `Cargo.toml`, `build.gradle.kts`, `Gemfile`) and existing source directories to auto-detect the exact language, framework, test runner, and folder architecture.
+   - **If Greenfield Repo:** Ask (or select with the user) the ideal tech stack and modular folder layout (e.g., `src/features/<domain>/` for TypeScript/React, `app/modules/<domain>/` for Python/FastAPI, `src/Modules/<Feature>/` for PHP/Hexagonal, `internal/<domain>/` for Go).
+2. **Generate / Update `.agents/rules/stack-rules.md` (Strictly `<= 80` Lines):**
+   - Tailor `.agents/rules/stack-rules.md` to the project's exact stack:
+     - Section 1: Exact folder layer boundaries & forbidden cross-feature imports
+     - Section 2: Modern framework/security rules, `<= 300-line` modularity cap, and banned escape hatches
+     - Section 3: Exact terminal verification commands and Pre-Commit Hard-Failure checklist
+3. **Select the Blueprint Execution Mode:**
+   - **Mode A (Full Project Wave Matrix + Starter Specs):** Initialize `docs/foundation/{prd,architecture,tech-stack,decisions}.md`, `docs/planning/{roadmap,telemetry,issues}.md`, `docs/specs/00-scaffold/spec.md`, and Wave 1–N feature `spec.md` files.
+   - **Mode B (Compile or Expand a Single Feature Spec):** Create or update `docs/specs/<NN-feature-slug>/spec.md` using [`./resources/spec.md.template`](./resources/spec.md.template).
+   - **Mode C (Mid-Flight Blast-Radius Check):** Search the codebase for usages of any modified shared contract, DB column, or auth dependency, classify the blast radius (`🟢 ISOLATED`, `🟡 CONTAINED`, `🔴 CASCADING`, `⛔ BREAKING`), and re-sequence affected waves in `roadmap.md`.
+   - **Mode D (GitHub Issue Ingestion — `/blueprint #<issue-id>` or Issue URL):**
+     - Fetch the GitHub issue directly via `gh issue view <issue-id> --json number,title,body,labels,comments`.
+     - Compile the issue's problem statement and acceptance criteria into a single unified spec at `docs/specs/<issue-id>-<slug>/spec.md` and add a row to `docs/planning/roadmap.md`.
 
 ---
 

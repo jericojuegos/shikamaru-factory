@@ -1,0 +1,39 @@
+# 🏭 [PROJECT NAME] — Software Factory Brain (`AGENTS.md`)
+
+**Project:** [Project Name] — [One line description]
+**Tech Stack:** [Auto-Detected or Chosen by `/blueprint` — e.g., Next.js 15+ / Python FastAPI / WordPress Hexagonal / Go / Rust]
+**Architecture Pattern:** [Modular Feature / Domain Isolation]
+**Factory Engine:** `shikamaru-factory` (`v1.0` — YYYY-MM-DD)
+
+---
+
+## 🚦 Factory Pipeline State
+
+**Stage:** `initialized`
+
+| Stage | Meaning | Next Factory Command |
+| :--- | :--- | :--- |
+| `initialized` | Factory engine synced, Wave Matrix not compiled yet | Run **`/blueprint`** to auto-detect/design stack, generate `.agents/rules/stack-rules.md` (`<= 80` lines), and compile `docs/planning/roadmap.md` |
+| `blueprinted` | Wave Matrix & `spec.md` compiled, Wave 0 not deployed yet | Run **`/dispatch 00-scaffold`** (or **`/dispatch Phase 1`**) |
+| `operating` | 0-Token Mechanical Linter active & parallel wave execution live | **`/blueprint`** → **`/dispatch`** → **`/verify`** → **`/ship`** → **`/observe`** |
+
+---
+
+## ⚡ Deterministic Mechanical Guardrails (Run After Every Task/Batch)
+
+- **Typecheck / Lint, Unit Tests & 0-Token Mechanical Architecture Linter:** *(Populated by `/blueprint` & `/dispatch 00-scaffold` for your exact stack — e.g., `pnpm tsc --noEmit && pnpm test --run`, `uv run ruff check . && uv run pytest`, `vendor/bin/phpunit`, `go test ./...`, `cargo test`)*
+
+---
+
+## 🗺️ Factory Context Map (`docs/INDEX.md`) & Closed-Loop Skills (`.agents/skills/`)
+
+| Question / Action | File or Skill |
+| :--- | :--- |
+| What is the Dependency Wave Matrix & `Touches` Isolation Zones? | [`docs/planning/roadmap.md`](docs/planning/roadmap.md) |
+| What is the Online Run Telemetry Scorecard (`Strikes`, `First-Pass %`)? | [`docs/planning/telemetry.md`](docs/planning/telemetry.md) |
+| Auto-detect/design stack, generate `stack-rules.md` & compile Wave Matrix + `spec.md` | **`/blueprint`** ([`.agents/skills/blueprint/SKILL.md`](.agents/skills/blueprint/SKILL.md)) |
+| Generate `00-scaffold` 0-Token Mechanical Linter & dispatch parallel Wave subagents | **`/dispatch`** ([`.agents/skills/dispatch/SKILL.md`](.agents/skills/dispatch/SKILL.md)) |
+| Run Mechanical Linter, `flash` Browser QA (`evidence/*.png`) & Online Eval Scorecard | **`/verify`** ([`.agents/skills/verify/SKILL.md`](.agents/skills/verify/SKILL.md)) |
+| Create path-scoped per-feature commits & evidence-backed PRs | **`/ship`** ([`.agents/skills/ship/SKILL.md`](.agents/skills/ship/SKILL.md)) |
+| Harvest strike logs & telemetry into new Mechanical Linter assertions & rules | **`/observe`** ([`.agents/skills/observe/SKILL.md`](.agents/skills/observe/SKILL.md)) |
+| What are the Inverse Trust Pyramid & Wave Isolation rules? | [`.agents/rules/factory-protocol.md`](.agents/rules/factory-protocol.md) & [`.agents/rules/stack-rules.md`](.agents/rules/stack-rules.md) |

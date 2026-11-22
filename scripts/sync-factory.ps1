@@ -1,18 +1,16 @@
-<#
+﻿<#
 .SYNOPSIS
-  Deploys the shikamaru-factory Closed-Loop Software Factory Engine (core + stack pack) into a target project.
-  Supports `nextjs-supabase`, `python-fastapi`, and `wp-hexagonal`.
+  Deploys the universal, stack-agnostic shikamaru-factory Closed-Loop Software Factory Engine into a target project.
+  No hardcoded stack pack argument needed — /blueprint and /dispatch auto-detect and tailor stack-rules.md and the
+  0-Token Mechanical Architecture Linter dynamically for any language or framework!
 
 .EXAMPLE
-  .\scripts\sync-factory.ps1 -ProjectPath "..\my-autonomous-app" -Stack "nextjs-supabase"
+  .\scripts\sync-factory.ps1 -ProjectPath "..\my-autonomous-app"
 #>
 
 param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectPath,
-
-    [Parameter(Mandatory = $false)]
-    [string]$Stack = "nextjs-supabase",
 
     [switch]$LocalExclude
 )
@@ -29,31 +27,12 @@ $TargetRoot  = (Resolve-Path $ProjectPath).Path
 $ProjectName = Split-Path -Leaf $TargetRoot
 $Today       = Get-Date -Format "yyyy-MM-dd"
 
-$StackList    = @($Stack -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
-$PrimaryStack = $StackList[0]
-$PrimaryDir   = Join-Path $RepoRoot "stacks\$PrimaryStack"
-
-foreach ($S in $StackList) {
-    $SDir = Join-Path $RepoRoot "stacks\$S"
-    if (-not (Test-Path $SDir)) {
-        Write-Error "Stack '$S' not found in stacks/."
-        exit 1
-    }
-}
-
-$VersionTag = ($StackList -join "+") + "-factory-v1.0"
 Write-Host ""
-Write-Host "[SOFTWARE FACTORY] Closed-Loop Engine Sync ($VersionTag)" -ForegroundColor Cyan
+Write-Host "[SOFTWARE FACTORY] Universal Closed-Loop Engine Sync (v1.0)" -ForegroundColor Cyan
 Write-Host "   Target Project : $TargetRoot"
-Write-Host "   Stack Pack(s)  : $($StackList -join ', ')"
 
 $AgentsDir = Join-Path $TargetRoot ".agents"
 $DocsDir   = Join-Path $TargetRoot "docs"
-
-$DispatchExamplesDir = Join-Path $AgentsDir "skills\dispatch\examples"
-if (Test-Path $DispatchExamplesDir) {
-    Remove-Item $DispatchExamplesDir -Recurse -Force -ErrorAction SilentlyContinue
-}
 
 New-Item -ItemType Directory -Force -Path `
     (Join-Path $AgentsDir "rules"), `
@@ -62,34 +41,21 @@ New-Item -ItemType Directory -Force -Path `
     (Join-Path $DocsDir "planning"), `
     (Join-Path $DocsDir "specs") | Out-Null
 
-# 1. Copy Core Rules & Closed-Loop Factory Skills -> .agents/{rules,skills}
+# 1. Copy Core Rules & 5 Closed-Loop Factory Skills -> .agents/{rules,skills}
 Copy-Item -Path (Join-Path $CoreDir "rules\*") -Destination (Join-Path $AgentsDir "rules\") -Recurse -Force
 Copy-Item -Path (Join-Path $CoreDir "skills\*") -Destination (Join-Path $AgentsDir "skills\") -Recurse -Force
 
-# 2. Copy Stack Rules & Mechanical Linters / Golden Templates -> .agents/
-for ($idx = 0; $idx -lt $StackList.Count; $idx++) {
-    $S = $StackList[$idx]
-    $SDir = Join-Path $RepoRoot "stacks\$S"
-    if ($idx -eq 0) {
-        Copy-Item -Path (Join-Path $SDir "rules\*") -Destination (Join-Path $AgentsDir "rules\") -Recurse -Force
-    } else {
-        $TargetStackRule = Join-Path $AgentsDir "rules\stack-rules.md"
-        $AddRule = Join-Path $SDir "rules\stack-rules.md"
-        if ((Test-Path $TargetStackRule) -and (Test-Path $AddRule)) {
-            $RawAdd = [System.IO.File]::ReadAllText($AddRule, [System.Text.Encoding]::UTF8)
-            $StrippedAdd = $RawAdd -replace '(?s)^---\r?\n.*?\r?\n---\r?\n*', ''
-            [System.IO.File]::AppendAllText($TargetStackRule, "`r`n`r`n---`r`n`r`n" + $StrippedAdd, [System.Text.Encoding]::UTF8)
-        }
-    }
-    if (Test-Path (Join-Path $SDir "skills\*")) {
-        Copy-Item -Path (Join-Path $SDir "skills\*") -Destination (Join-Path $AgentsDir "skills\") -Recurse -Force
-    }
+# 2. Initialize starter .agents/rules/stack-rules.md (if missing — /blueprint tailors it to <= 80 lines for any stack)
+$StackRulesMd = Join-Path $AgentsDir "rules\stack-rules.md"
+if (-not (Test-Path $StackRulesMd)) {
+    Copy-Item (Join-Path $CoreDir "templates\stack-rules.md.template") $StackRulesMd -Force
+    Write-Host "[OK] Created starter .agents/rules/stack-rules.md (<= 80 lines)" -ForegroundColor Green
 }
 
 # 3. Initialize Root AGENTS.md, CLAUDE.md, docs/INDEX.md, docs/planning/issues.md, and docs/planning/telemetry.md
 $RootAgentsMd = Join-Path $TargetRoot "AGENTS.md"
 if (-not (Test-Path $RootAgentsMd)) {
-    $Tpl = [System.IO.File]::ReadAllText((Join-Path $PrimaryDir "AGENTS.md.template"), [System.Text.Encoding]::UTF8)
+    $Tpl = [System.IO.File]::ReadAllText((Join-Path $CoreDir "templates\AGENTS.md.template"), [System.Text.Encoding]::UTF8)
     $Tpl = $Tpl -replace '\[PROJECT NAME\]', $ProjectName -replace '\[Project Name\]', $ProjectName -replace 'YYYY-MM-DD', $Today
     [System.IO.File]::WriteAllText($RootAgentsMd, $Tpl, [System.Text.Encoding]::UTF8)
     Write-Host "[OK] Created root AGENTS.md" -ForegroundColor Green
@@ -140,4 +106,4 @@ if ($LocalExclude) {
 }
 
 Write-Host ""
-Write-Host "[DONE] Factory Sync Complete! Run /blueprint -> /dispatch -> /verify -> /ship -> /observe" -ForegroundColor Cyan
+Write-Host "[DONE] Universal Factory Sync Complete! Run /blueprint -> /dispatch -> /verify -> /ship -> /observe" -ForegroundColor Cyan

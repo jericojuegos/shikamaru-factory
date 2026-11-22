@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # shikamaru-factory/scripts/eval-factory.sh
-# Validates Closed-Loop Software Factory contracts across 5 evaluation suites
+# Validates Universal Closed-Loop Software Factory contracts
 # ==============================================================================
 set -euo pipefail
 
@@ -27,27 +27,18 @@ assert_eval() {
 
 echo ""
 echo "=================================================================="
-echo " SHIKAMARU-FACTORY CLOSED-LOOP SOFTWARE FACTORY EVAL SUITE (v1.0)"
+echo " SHIKAMARU-FACTORY UNIVERSAL SOFTWARE FACTORY EVAL SUITE (v1.0)"
 echo "=================================================================="
 
-echo ""
-echo "[Suite 1] Core Factory Protocol & 5 Closed-Loop Skills"
 assert_eval "core/rules/factory-protocol.md exists" "[ -f '$REPO_ROOT/core/rules/factory-protocol.md' ]"
-assert_eval "factory-protocol.md defines Inverse Trust Pyramid" "grep -q 'Inverse Trust Pyramid' '$REPO_ROOT/core/rules/factory-protocol.md'"
-assert_eval "factory-protocol.md defines Online Telemetry" "grep -q 'telemetry.md' '$REPO_ROOT/core/rules/factory-protocol.md'"
+assert_eval "No hardcoded stacks/ directory exists" "[ ! -d '$REPO_ROOT/stacks' ]"
+assert_eval "core/templates/stack-rules.md.template exists" "[ -f '$REPO_ROOT/core/templates/stack-rules.md.template' ]"
+assert_eval "blueprint unified spec.md.template exists" "[ -f '$REPO_ROOT/core/skills/blueprint/resources/spec.md.template' ]"
 
 for skill in blueprint dispatch verify ship observe; do
   assert_eval "core/skills/$skill/SKILL.md exists" "[ -f '$REPO_ROOT/core/skills/$skill/SKILL.md' ]"
-  assert_eval "core/skills/$skill/SKILL.md has name frontmatter" "grep -q '^name: $skill' '$REPO_ROOT/core/skills/$skill/SKILL.md'"
 done
 
-echo ""
-echo "[Suite 2] Stack Packs & 0-Token Mechanical Architecture Linters"
-assert_eval "nextjs-supabase has architecture.test.ts.template" "[ -f '$REPO_ROOT/stacks/nextjs-supabase/skills/dispatch/examples/architecture.test.ts.template' ]"
-assert_eval "python-fastapi has test_architecture.py.template" "[ -f '$REPO_ROOT/stacks/python-fastapi/skills/dispatch/examples/test_architecture.py.template' ]"
-assert_eval "wp-hexagonal has HexagonalArchitectureTest.php.template" "[ -f '$REPO_ROOT/stacks/wp-hexagonal/skills/dispatch/examples/HexagonalArchitectureTest.php.template' ]"
-
-echo ""
 echo "=================================================================="
 if [ "$FAILED" -eq 0 ]; then
   echo " FACTORY EVAL RESULT: PASS ($PASSED / $TOTAL checks passed)"

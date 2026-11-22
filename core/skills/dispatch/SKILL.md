@@ -15,20 +15,21 @@ description: >-
 
 ---
 
-## Step 1 — Wave 0 Gate (`00-scaffold`) & Mechanical Architecture Linter Installation
+## Step 1 — Wave 0 Gate (`00-scaffold`) & Dynamic 0-Token Mechanical Architecture Linter Generation
 
 Before dispatching any `01+` feature wave, check `00-scaffold` in `docs/planning/roadmap.md`. If `00-scaffold` is not `[x]`, execute it first:
 
-1. Read `docs/foundation/{architecture,tech-stack}.md` and scaffold the base application using golden templates from [`.agents/skills/dispatch/examples/`](./examples/).
-2. **Install the 0-Token Mechanical Architecture Linter ("The Codebase Does the Reviewing"):**
-   Copy the stack's mechanical architecture test from `.agents/skills/dispatch/examples/` into the project's test runner:
-   - **Next.js / TypeScript (`nextjs-supabase`):** Copy `architecture.test.ts.template` → `src/shared/__tests__/architecture.test.ts`
-   - **Python / FastAPI (`python-fastapi`):** Copy `test_architecture.py.template` → `tests/test_architecture.py`
-   - **WordPress Hexagonal (`wp-hexagonal`):** Copy `HexagonalArchitectureTest.php.template` → `tests/Architecture/HexagonalArchitectureTest.php`
-   *(Runs in `< 50ms` on every test run and mechanically blocks cross-feature imports, missing `server-only`/`ABSPATH` guards, files `> 300` lines, `@ts-ignore`/`any` escape hatches, and unfinished `TODO:` placeholders!)*
+1. Read `docs/foundation/{architecture,tech-stack}.md` and `.agents/rules/stack-rules.md`, then scaffold the base application and test runner (`vitest`, `pytest`, `phpunit`, `go test`, `cargo test`, etc.).
+2. **Dynamically Generate the Repo's 0-Token Mechanical Architecture Linter ("The Codebase Does the Reviewing"):**
+   Write a fast (`< 50ms`), 0-dependency architecture test file directly inside the project's native test suite (e.g., `src/shared/__tests__/architecture.test.ts`, `tests/test_architecture.py`, `tests/Architecture/ArchitectureTest.php`, or `internal/arch_test.go`) that walks the source tree and **mechanically fails the test runner** if any agent violates `.agents/rules/stack-rules.md`:
+   - **Rule 1 (Feature / Domain Isolation):** A feature module (`features/<domain-a>/` or `modules/<domain-a>/`) must NEVER import directly from a peer feature module (`<domain-b>`).
+   - **Rule 2 (Layer & Secret Purity):** Stateless UI / presentation views must never execute raw SQL or import server-only secrets without explicit server guards (`import 'server-only'`, `ABSPATH`, etc.).
+   - **Rule 3 (Anti-Slop Modularity Cap):** Production source files must stay `<= 300` lines.
+   - **Rule 4 (Zero Compiler/Linter Escape Hatches):** Forbid `@ts-ignore`, `@ts-expect-error`, `eslint-disable`, explicit `: any`, `# type: ignore`, `# noqa`, `phpcs:ignore`, or `@phpstan-ignore`.
+   - **Rule 5 (Zero Unfinished Slop Placeholders):** Forbid `TODO:`, `FIXME:`, or `HACK:` comments in shipped code.
 3. **Install Quota-Friendly GitHub Actions CI (`.github/workflows/ci.yml`):**
-   If `.github/workflows/` does not exist yet (and stealth `.git/info/exclude` is not active), copy `.agents/skills/dispatch/examples/github-ci.yml.template` → `.github/workflows/ci.yml`.
-4. Run full verification (`pnpm tsc --noEmit && pnpm test --run && pnpm build` / `uv run pytest` / `vendor/bin/phpunit`), mark `00-scaffold` `[x]` in `roadmap.md`, and record Wave 0 telemetry in `docs/planning/telemetry.md`.
+   If `.github/workflows/` does not exist yet (and stealth `.git/info/exclude` is not active), copy `.agents/skills/dispatch/examples/github-ci.yml.template` → `.github/workflows/ci.yml` tailored to the project's test runner.
+4. Run full verification (`typecheck` + `test` + `build`), mark `00-scaffold` `[x]` in `roadmap.md`, and record Wave 0 telemetry in `docs/planning/telemetry.md`.
 
 ---
 
