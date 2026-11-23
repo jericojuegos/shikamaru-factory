@@ -129,6 +129,11 @@ Assert-Eval "Suite 3" "observe prioritizes upgrading 0-Token Mechanical Architec
     $ObserveContent -match "UPGRADE.*MECHANICAL LINTER"
 )
 
+$ShipContent = Get-Content (Join-Path $RepoRoot ".agents\skills\ship\SKILL.md") -Raw
+Assert-Eval "Suite 3" "ship defaults to Remote PR creation (gh pr create) with optional --local review fallback" (
+    ($ShipContent -match "gh pr create") -and ($ShipContent -match "--local")
+)
+
 # ==============================================================================
 # SUITE 4: End-to-End sync-factory Smoke Eval
 # ==============================================================================

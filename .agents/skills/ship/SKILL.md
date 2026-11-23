@@ -38,16 +38,31 @@ git commit -m "feat(<NN-feature-slug>): <concise summary> (Req 1.1-X.Y)"
 
 ---
 
-## Step 4 — Output Evidence-Backed PR & Telemetry Summary (With Optional `gh pr create`)
+## Step 4 — Default Remote PR Creation (`gh pr create` / `glab mr create`) with Optional Local Review (`--local`)
 
-If the feature was ingested from a GitHub Issue (`/blueprint #<issue-id>`) or when pushing a feature branch for review, include `Closes #<issue-id>` in the commit/PR body (and run `gh pr create --title "feat(<NN-feature-slug>): <title>" --body "<Evidence & Telemetry Summary>"` when requested or on team/CI-protected repos):
+Check `git remote get-url origin` and whether the user requested `--local` / `"review locally"`:
+
+1. **DEFAULT — Remote Pull Request Flow (When `origin` Remote Exists & `--local` Not Passed):**
+   - Push the verified feature branch to the remote repository:
+     ```bash
+     git push -u origin feat/<NN-feature-slug>
+     ```
+   - Open (or update) the Pull / Merge Request automatically with the full **Verification Evidence Table** and **Online Run Telemetry Scorecard** embedded in the PR body (including `Closes #<issue-id>` if ingested from an issue):
+     - **GitHub (`gh` CLI):** `gh pr create --title "feat(<NN-feature-slug>): <Feature Title>" --body "<Evidence & Telemetry Markdown>"`
+     - **GitLab (`glab` CLI):** `glab mr create --title "feat(<NN-feature-slug>): <Feature Title>" --description "<Evidence & Telemetry Markdown>"`
+     - **Fallback (If CLI not authenticated):** Output the direct clickable Compare/PR creation URL from the remote host.
+2. **OPTIONAL — Local Review & Merge Flow (When `--local` / `"review locally"` Is Requested, OR No `origin` Remote Exists):**
+   - Keep the verified commit on local branch `feat/<NN-feature-slug>`.
+   - Output the local testing URL (`http://localhost:...`), `git diff --stat main...feat/<NN-feature-slug>`, and `docs/specs/<NN-feature-slug>/evidence/*.png` paths, then ask:
+     > *"Reply **'merge locally'** to run `git checkout main && git merge --no-ff feat/<NN-feature-slug>`, or connect a remote to open a PR!"*
 
 ```markdown
 ## 🚢 Shipped: `<NN-feature-slug>` — [Feature Title]
 
+- **Review Mode:** `[🌐 Remote Pull Request (Default) — <PR URL> | 💻 Local Branch Review (--local)]`
 - **Branch / Commit:** `feat/<NN-feature-slug>` (`<commit-hash>`) · **Closes:** `[#<issue-id> / N/A]`
 - **Touches (Isolation Zone):** `<list of directories>`
-- **Verification Proof:** [`docs/specs/<NN-feature-slug>/uat.md`](docs/specs/<NN-feature-slug>/uat.md) + `evidence/*.png`
+- **Verification Proof:** [`docs/specs/<NN-feature-slug>/spec.md`](docs/specs/<NN-feature-slug>/spec.md) + `evidence/*.png`
 - **Online Telemetry:** `Strikes: [0/3] · First-Pass: [YES/NO] · Mechanical Violations: 0 · Evidence: 100%`
 - **Next Unblocked Wave in `roadmap.md`:** `[list next ready features or run /observe to harvest factory improvements]`
 ```
