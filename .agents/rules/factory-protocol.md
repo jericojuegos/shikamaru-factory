@@ -68,11 +68,16 @@ Treat models and agent harnesses as swappable variables:
 1. Two agents may execute **simultaneously** in the same Wave only when their `Depends On` prerequisites in `docs/planning/roadmap.md` are all `[x]` and their **`Touches (Isolation Zone)` paths do not overlap**.
 2. Subagents must **only** modify files inside their assigned `docs/specs/<NN-feature-slug>/` and `Touches` paths—and must **never** edit `docs/planning/roadmap.md` or run `git add .` / `git commit` inside a subagent (the Wave Coordinator commits each verified feature atomically by path).
 
-### The 3-Strike Rule & Online Telemetry Logging
+### The 3-Strike Rule, Online Telemetry & 2-Way Mobile Reply Bridge
 If a compiler error, test failure, or mechanical linter violation persists after **3 fix attempts**:
 1. **STOP** immediately — never attempt a 4th blind retry.
 2. **LOG** the failure in `docs/planning/issues.md` and record `Strikes: 3 (BLOCKED)` in `docs/planning/telemetry.md`.
-3. **NOTIFY & REPORT:** If `NOTIFY_WEBHOOK_URL` (Discord / Slack / Telegram webhook) is configured in `.env` or the environment, send an instant 3-Strike Blocker alert card; then report the exact error and 3 attempted fixes to the human operator.
+3. **2-WAY REMOTE ALERT & REPLY (`remote-notify.mjs`):**
+   - If `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (2-way Telegram Bot), an active GitHub PR (`gh` CLI), or `NOTIFY_WEBHOOK_URL` (Discord/Slack) is configured, run:
+     ```bash
+     node .agents/scripts/remote-notify.mjs --message "⚠️ 3-Strike Blocker on <feature>: <error>. Reply 'proceed', 'skip', or custom fix instructions." --wait-reply
+     ```
+   - When the human replies from Telegram or comments on the GitHub PR from their phone (`REMOTE_REPLY: <instruction>`), automatically resume execution using their instruction! Otherwise, wait for the human's reply in chat.
 
 ---
 
