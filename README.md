@@ -71,7 +71,7 @@ flowchart LR
 bash scripts/sync-factory.sh ../my-autonomous-app
 ```
 
-### 2. Run the Closed-Loop Factory Lifecycle
+### 2. Run the Closed-Loop Factory Lifecycle in Your AI Coding Agent (Antigravity, Claude Code, Codex, Cursor, OpenCode)
 1. **`/blueprint`** — Compile your product requirements into an isolated Dependency Wave Matrix (`roadmap.md`) and EARS feature specs.
 2. **`/dispatch Phase 1`** (or `/dispatch <NN-feature>`) — Launch the autonomous wave builder fleet.
 3. **`/verify`** — Run the 0-token Mechanical Architecture Linter, browser proof capture (`evidence/*.png`), and Online Run Telemetry Scorecard.
