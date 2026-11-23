@@ -78,7 +78,12 @@ bash scripts/sync-factory.sh ../my-autonomous-app
 4. **`/ship`** — Commit atomically per feature and package the evidence-backed PR.
 5. **`/observe`** — Run the Observer Agent to harvest learnings back into mechanical linter rules and golden templates!
 
-### 3. Run the Factory Eval Suite (`eval-factory`)
+### 3. Launch the 0-Token 2.5D Isometric AI Office Dashboard (`http://localhost:4400`)
+```bash
+node .agents/scripts/office-dashboard.mjs
+```
+
+### 4. Run the Factory Eval Suite (`eval-factory`)
 ```powershell
 .\scripts\eval-factory.ps1
 ```
