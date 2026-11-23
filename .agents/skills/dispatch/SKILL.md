@@ -19,7 +19,7 @@ description: >-
 
 Before dispatching any `01+` feature wave, check `00-scaffold` in `docs/planning/roadmap.md`. If `00-scaffold` is not `[x]`, execute it first:
 
-1. Read `docs/foundation/{architecture,tech-stack}.md` and `.agents/rules/stack-rules.md`, then scaffold the base application and test runner (`vitest`, `pytest`, `phpunit`, `go test`, `cargo test`, etc.).
+1. Read `docs/foundation/{architecture,tech-stack}.md` and `.agents/rules/stack-rules.md`, then scaffold the base application, test runner (`vitest`, `pytest`, `phpunit`, `go test`, `cargo test`, etc.), and a **Zero-Config Demo / Seed Fixture** (with graceful mock fallbacks when external third-party API keys are absent so CI, parallel subagents, and Browser QA can verify all flows deterministically).
 2. **Dynamically Generate the Repo's 0-Token Mechanical Architecture Linter ("The Codebase Does the Reviewing"):**
    Write a fast (`< 50ms`), 0-dependency architecture test file directly inside the project's native test suite (e.g., `src/shared/__tests__/architecture.test.ts`, `tests/test_architecture.py`, `tests/Architecture/ArchitectureTest.php`, or `internal/arch_test.go`) that walks the source tree and **mechanically fails the test runner** if any agent violates `.agents/rules/stack-rules.md`:
    - **Rule 1 (Feature / Domain Isolation):** A feature module (`features/<domain-a>/` or `modules/<domain-a>/`) must NEVER import directly from a peer feature module (`<domain-b>`).
