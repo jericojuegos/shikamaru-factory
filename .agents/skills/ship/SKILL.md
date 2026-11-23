@@ -48,10 +48,12 @@ Check `git remote get-url origin` and whether the user requested `--local` / `"r
      git push -u origin feat/<NN-feature-slug>
      ```
    - Open (or update) the Pull / Merge Request automatically with the full **Verification Evidence Table** and **Online Run Telemetry Scorecard** embedded in the PR body (including `Closes #<issue-id>` if ingested from an issue):
-     - **GitHub (`gh` CLI):** `gh pr create --title "feat(<NN-feature-slug>): <Feature Title>" --body "<Evidence & Telemetry Markdown>"`
+     - **GitHub (`gh` CLI):** `gh pr create --title "feat(<NN-feature-slug>): <Feature Title>" --body "<Evidence & Telemetry Markdown>"` *(automatically triggers GitHub Mobile / Web PR & CI notifications)*
      - **GitLab (`glab` CLI):** `glab mr create --title "feat(<NN-feature-slug>): <Feature Title>" --description "<Evidence & Telemetry Markdown>"`
      - **Fallback (If CLI not authenticated):** Output the direct clickable Compare/PR creation URL from the remote host.
-2. **OPTIONAL — Local Review & Merge Flow (When `--local` / `"review locally"` Is Requested, OR No `origin` Remote Exists):**
+2. **OPTIONAL — Instant Push Notification (`NOTIFY_WEBHOOK_URL` for Discord / Slack / Telegram):**
+   - If `NOTIFY_WEBHOOK_URL` is defined in the environment or `.env`, send a non-blocking JSON webhook payload (`content` + `text` fields so it works on both Discord and Slack) with the PR link, feature title, `Strikes: 0/3`, and `Evidence: 100%`.
+3. **OPTIONAL — Local Review & Merge Flow (When `--local` / `"review locally"` Is Requested, OR No `origin` Remote Exists):**
    - Keep the verified commit on local branch `feat/<NN-feature-slug>`.
    - Output the local testing URL (`http://localhost:...`), `git diff --stat main...feat/<NN-feature-slug>`, and `docs/specs/<NN-feature-slug>/evidence/*.png` paths, then ask:
      > *"Reply **'merge locally'** to run `git checkout main && git merge --no-ff feat/<NN-feature-slug>`, or connect a remote to open a PR!"*

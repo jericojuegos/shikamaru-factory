@@ -72,7 +72,7 @@ Treat models and agent harnesses as swappable variables:
 If a compiler error, test failure, or mechanical linter violation persists after **3 fix attempts**:
 1. **STOP** immediately — never attempt a 4th blind retry.
 2. **LOG** the failure in `docs/planning/issues.md` and record `Strikes: 3 (BLOCKED)` in `docs/planning/telemetry.md`.
-3. **REPORT** the exact error and 3 attempted fixes to the human operator.
+3. **NOTIFY & REPORT:** If `NOTIFY_WEBHOOK_URL` (Discord / Slack / Telegram webhook) is configured in `.env` or the environment, send an instant 3-Strike Blocker alert card; then report the exact error and 3 attempted fixes to the human operator.
 
 ---
 
