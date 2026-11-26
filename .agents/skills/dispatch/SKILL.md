@@ -27,6 +27,8 @@ Before dispatching any `01+` feature wave, check `00-scaffold` in `docs/planning
    - **Rule 3 (Anti-Slop Modularity Cap):** Production source files must stay `<= 300` lines.
    - **Rule 4 (Zero Compiler/Linter Escape Hatches):** Forbid `@ts-ignore`, `@ts-expect-error`, `eslint-disable`, explicit `: any`, `# type: ignore`, `# noqa`, `phpcs:ignore`, or `@phpstan-ignore`.
    - **Rule 5 (Zero Unfinished Slop Placeholders):** Forbid `TODO:`, `FIXME:`, or `HACK:` comments in shipped code.
+   - **Rule 6 (Test Integrity — Zero Test Tampering):** Forbid `.skip`, `.only`, `xit`, `@pytest.mark.skip` (without an explicit issue ref), and empty/assertion-less test blocks across the test suite.
+   - **Rule 7 (Anti-Slopsquatting & Lockfile Guard):** Fail if dependency manifests (`package.json`, `pyproject.toml`, `composer.json`) add unapproved packages not declared in `docs/foundation/tech-stack.md` / `spec.md`, or if the corresponding lockfile is missing/out of sync.
 3. **Install Quota-Friendly GitHub Actions CI (`.github/workflows/ci.yml`):**
    If `.github/workflows/` does not exist yet (and stealth `.git/info/exclude` is not active), copy `.agents/skills/dispatch/examples/github-ci.yml.template` → `.github/workflows/ci.yml` tailored to the project's test runner.
 4. Run full verification (`typecheck` + `test` + `build`), mark `00-scaffold` `[x]` in `roadmap.md`, and record Wave 0 telemetry in `docs/planning/telemetry.md`.
@@ -54,7 +56,7 @@ Before dispatching any `01+` feature wave, check `00-scaffold` in `docs/planning
      2. If `spec.md` is missing, run `.agents/skills/blueprint/SKILL.md` (Mode B) first.
      3. Implement all tasks and unit/invariant tests in `docs/specs/<NN-feature-slug>/spec.md` (Section 3) using `.agents/skills/dispatch/examples/`.
      4. Run `.agents/skills/verify/SKILL.md` (including the 0-token Mechanical Architecture Linter and Online Run Telemetry scoring) and update `docs/specs/<NN-feature-slug>/spec.md` (Section 4).
-     5. STRICT WAVE ISOLATION RULE: Only create or modify files inside `docs/specs/<NN-feature-slug>/` and your assigned `Touches` zone (`<Touches>`). Do NOT edit `docs/planning/roadmap.md` and do NOT run `git add` or `git commit` inside a subagent.
+     5. STRICT WAVE ISOLATION & GATE IMMUTABILITY RULE: Only create or modify files inside `docs/specs/<NN-feature-slug>/` and your assigned `Touches` zone (`<Touches>`). Write `Property 1` / `Property 2` tests Red-First (`Red → Green`), and do NOT edit `docs/planning/roadmap.md`, `architecture.test.*`, linter/hook configs, or weaken/delete existing tests. Do NOT run `git add` or `git commit` inside a subagent.
      ```
 4. **Inter-Wave Root Checkpoint, Telemetry Sync & Path-Scoped Commits:**
    - When the Wave's subagents complete, the Wave Coordinator runs root verification once:
@@ -74,6 +76,6 @@ Before dispatching any `01+` feature wave, check `00-scaffold` in `docs/planning
 
 When executing a single feature in Mode A:
 1. Mark active task or `⚡ BATCH` group `[>]` in `docs/specs/<NN-feature-slug>/tasks.md`.
-2. Adapt golden templates from [`.agents/skills/dispatch/examples/`](./examples/) and write unit/invariant tests (`Property 1` & `Property 2`).
+2. Adapt golden templates from [`.agents/skills/dispatch/examples/`](./examples/) and write unit/invariant tests (`Property 1` & `Property 2`) **Red-First (`Red → Green`)**: run the new tests once before implementation to confirm they fail (`Red`), then implement the feature code to turn them `Green`.
 3. Run terminal verification + the **0-Token Mechanical Architecture Linter** after every batch (respecting the **3-Strike Rule** in `.agents/rules/factory-protocol.md`).
 4. Create atomic checkpoint commits at `[REVIEW]` tasks, then automatically run **`/verify`** (`../verify/SKILL.md`) and **`/ship`** (`../ship/SKILL.md`).

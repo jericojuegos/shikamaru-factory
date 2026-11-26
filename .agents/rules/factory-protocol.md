@@ -44,8 +44,9 @@ Never rely on lengthy natural-language prompts alone to keep parallel agents ali
      - Source files exceeding the **`300`-line Anti-Slop modularity cap**
      - Compiler/linter escape hatches (`@ts-ignore`, `@ts-expect-error`, `eslint-disable`, `: any`, `# type: ignore`, `# noqa`, `phpcs:ignore`, `@phpstan-ignore`)
      - Unfinished `TODO:`, `FIXME:`, or `HACK:` placeholder comments in shipped code
-2. **Layer 2 (Middle — Deterministic Invariant & Browser Proof):**
-   - Mandatory unit/invariant tests (`Property 1` happy path + `Property 2` invalid/unauthorized rejection), Golden-Path Playwright E2E specs (`e2e/*.spec.ts`), and real rendered browser screenshots (`docs/specs/<NN-feature-slug>/evidence/*.png`).
+     - Test-tamper patterns (`.skip`, `.only`, `xit`, `@pytest.mark.skip` without issue ref, or empty/tautological test blocks) and unapproved manifest/lockfile drift (**Anti-Slopsquatting**)
+2. **Layer 2 (Middle — Deterministic Invariant, Gate Immutability & Browser Proof):**
+   - Mandatory **Red-First (`Red → Green`)** unit/invariant tests (`Property 1` happy path + `Property 2` invalid/unauthorized rejection), **Immutable Gate & Test-Tamper `git diff` Checks** (subagents may never edit `architecture.test.*`, linter configs, or weaken/delete existing tests), Golden-Path Playwright E2E specs (`e2e/*.spec.ts`), and real rendered browser screenshots (`docs/specs/<NN-feature-slug>/evidence/*.png`).
 3. **Layer 3 (Top — Ultra-Lean Written Rules):**
    - `stack-rules.md` is strictly capped at `<= 80` lines so it never pollutes the agent context window.
 
