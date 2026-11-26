@@ -38,6 +38,15 @@ git commit -m "feat(<NN-feature-slug>): <concise summary> (Req 1.1-X.Y)"
 
 ---
 
+## Step 3.5 — Interactive 5-Layer Wave / PR Architecture Walkthrough (`5+` Changed Files)
+
+Whenever a shipped feature or completed Wave touches **`5+` source files** (making raw alphabetical GitHub diff review slow), generate a zero-dependency interactive **5-Layer Architecture & Stepped Diff Walkthrough** so the human reviewer can understand the full wave in 60 seconds:
+1. Copy [`./resources/walkthrough.html.template`](./resources/walkthrough.html.template) → `docs/planning/walkthroughs/<wave-or-feature-slug>.html`.
+2. Populate `WALKTHROUGH_DATA` by organizing changed files across **5 horizontal layers** (`1. Spec & Contracts` → `2. Data & Schema` → `3. Domain & API Engine` → `4. Interactive UI` → `5. Tests & Guardrails`) with key diff hunks and `3–6` stepped narration cards focused on **data transformations rather than line syntax**.
+3. Present the walkthrough inline via `<agent-embed>` (in Antigravity) or link `docs/planning/walkthroughs/<wave-or-feature-slug>.html` in the PR description.
+
+---
+
 ## Step 4 — Default Remote PR Creation (`gh pr create` / `glab mr create`) with Optional Local Review (`--local`)
 
 Check `git remote get-url origin` and whether the user requested `--local` / `"review locally"`:

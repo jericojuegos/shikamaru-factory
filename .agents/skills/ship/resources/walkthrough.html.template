@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wave Architecture Walkthrough</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; --add:#22c55e; --del:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); display:grid; grid-template-rows:auto 1fr auto; height:100vh; overflow:hidden; }
+    header { padding:12px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    header h1 { margin:0; font-size:15px; font-weight:600; }
+    header .meta { font-size:12px; color:var(--muted); }
+    main { display:grid; grid-template-columns:1.35fr 1fr; min-height:0; }
+    .canvas { padding:14px 18px; overflow:auto; display:flex; flex-direction:column; gap:10px; border-right:1px solid var(--border); }
+    .layer { background:rgba(17,24,39,.7); border:1px solid var(--border); border-radius:10px; padding:10px 12px; transition:border-color .2s, opacity .2s; }
+    .layer.dim { opacity:.35; }
+    .layer.active { border-color:var(--accent); box-shadow:0 0 0 1px rgba(56,189,248,.25); }
+    .layer-title { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; font-weight:700; }
+    .nodes { display:flex; flex-wrap:wrap; gap:8px; }
+    .node { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px; min-width:170px; cursor:pointer; transition:transform .15s, border-color .15s; }
+    .node:hover { transform:translateY(-1px); border-color:var(--accent); }
+    .node.active { border-color:var(--accent); background:#172554; }
+    .node .file { font-family:ui-monospace,monospace; font-size:12px; font-weight:600; color:#f8fafc; }
+    .node .sub { font-size:11px; color:var(--muted); margin-top:2px; display:flex; justify-content:space-between; gap:8px; }
+    .node .stats { color:var(--add); font-family:ui-monospace,monospace; }
+    .diff-pane { display:flex; flex-direction:column; min-height:0; background:#090d16; }
+    .diff-head { padding:10px 14px; border-bottom:1px solid var(--border); font-family:ui-monospace,monospace; font-size:12px; color:var(--accent); }
+    pre.diff { margin:0; padding:12px 14px; overflow:auto; font-family:ui-monospace,monospace; font-size:12px; line-height:1.5; flex:1; }
+    .line-add { color:#86efac; background:rgba(34,197,94,.12); display:block; }
+    .line-del { color:#fca5a5; background:rgba(239,68,68,.12); display:block; }
+    footer { border-top:1px solid var(--border); padding:12px 18px; background:var(--panel); display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; }
+    .narration .badge { display:inline-block; background:#0284c7; color:#fff; font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; margin-right:8px; }
+    .narration .title { font-size:13px; font-weight:600; }
+    .narration p { margin:5px 0 0; font-size:12.5px; color:#cbd5e1; line-height:1.45; }
+    .controls { display:flex; gap:8px; align-items:center; }
+    button { background:#1e293b; color:var(--text); border:1px solid #334155; border-radius:7px; padding:7px 12px; font-size:12px; cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    button.primary { background:#0284c7; border-color:#0284c7; color:#fff; font-weight:600; }
+    @media (max-width: 900px) { main { grid-template-columns:1fr; grid-template-rows:1fr 1fr; } .canvas { border-right:0; border-bottom:1px solid var(--border); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="wk-title">Wave / PR Architecture Walkthrough</h1>
+    <div class="meta" id="wk-meta">5-Layer Data Flow & Diff Tour · Use ← / → keys</div>
+  </header>
+  <main>
+    <section class="canvas" id="wk-canvas"></section>
+    <aside class="diff-pane">
+      <div class="diff-head" id="wk-diff-file">Select a file or step</div>
+      <pre class="diff" id="wk-diff"></pre>
+    </aside>
+  </main>
+  <footer>
+    <div class="narration">
+      <div><span class="badge" id="wk-step-badge">STEP 1 / 1</span><span class="title" id="wk-step-title">Overview</span></div>
+      <p id="wk-step-desc"></p>
+    </div>
+    <div class="controls">
+      <button id="btn-prev" type="button">← Prev</button>
+      <button id="btn-play" class="primary" type="button">▶ Play</button>
+      <button id="btn-next" type="button">Next →</button>
+    </div>
+  </footer>
+  <script>
+    // Replace WALKTHROUGH_DATA with the wave/PR's real layers, files, diff hunks, and data-flow steps
+    const WALKTHROUGH_DATA = {
+      title: "Wave N: [Wave / PR Title]",
+      meta: "[N] files changed (+X / -Y) · 5-Layer Architecture Walkthrough",
+      layers: [
+        { id: "L1", label: "1. Spec & Contracts", nodes: [{ id: "spec", file: "docs/specs/01-feature/spec.md", role: "EARS & Contracts", stats: "+80", diff: "+ ## Req 1.1: Example requirement" }] },
+        { id: "L2", label: "2. Data & Schema", nodes: [{ id: "schema", file: "src/features/example/schema.ts", role: "Validation Schema", stats: "+45", diff: "+ export const PayloadSchema = z.object({...});" }] },
+        { id: "L3", label: "3. Domain & API Engine", nodes: [{ id: "service", file: "src/features/example/service.ts", role: "Pure Domain Logic", stats: "+92", diff: "+ export async function executeAction() { ... }" }] },
+        { id: "L4", label: "4. Interactive UI", nodes: [{ id: "ui", file: "src/features/example/Panel.tsx", role: "Responsive View", stats: "+110", diff: "+ export function Panel() { return <section>...</section>; }" }] },
+        { id: "L5", label: "5. Tests & Guardrails", nodes: [{ id: "test", file: "src/features/example/__tests__/example.test.ts", role: "Red-First Invariants", stats: "+64", diff: "+ it('Property 1: happy path', () => { ... });" }] }
+      ],
+      steps: [
+        { title: "Wave Overview", desc: "End-to-end data flow from EARS contract to schema, domain engine, UI, and invariant tests.", activeNodes: ["spec", "schema", "service", "ui", "test"], focusNode: "spec" },
+        { title: "Schema & Domain Engine", desc: "Validated payloads enter the pure domain service inside the feature isolation zone.", activeNodes: ["schema", "service"], focusNode: "service" },
+        { title: "UI & Verification Proof", desc: "Responsive UI renders verified states backed by Red-First invariant tests.", activeNodes: ["ui", "test"], focusNode: "test" }
+      ]
+    };
+
+    let idx = 0, timer = null;
+    const nodeMap = new Map();
+    WALKTHROUGH_DATA.layers.forEach(l => l.nodes.forEach(n => nodeMap.set(n.id, { ...n, layerId: l.id })));
+    document.getElementById("wk-title").textContent = WALKTHROUGH_DATA.title;
+    document.getElementById("wk-meta").textContent = WALKTHROUGH_DATA.meta;
+
+    function renderDiff(nodeId) {
+      const n = nodeMap.get(nodeId);
+      if (!n) return;
+      document.getElementById("wk-diff-file").textContent = `${n.file} (${n.stats})`;
+      document.getElementById("wk-diff").innerHTML = (n.diff || "").split("\n").map(line => {
+        const esc = line.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+        if (line.startsWith("+")) return `<span class="line-add">${esc}</span>`;
+        if (line.startsWith("-")) return `<span class="line-del">${esc}</span>`;
+        return `<span>${esc}</span>`;
+      }).join("\n");
+    }
+
+    function render() {
+      const step = WALKTHROUGH_DATA.steps[idx];
+      const activeSet = new Set(step.activeNodes);
+      const canvas = document.getElementById("wk-canvas");
+      canvas.innerHTML = "";
+      WALKTHROUGH_DATA.layers.forEach(layer => {
+        const hasActive = layer.nodes.some(n => activeSet.has(n.id));
+        const el = document.createElement("div");
+        el.className = `layer ${hasActive ? "active" : "dim"}`;
+        el.innerHTML = `<div class="layer-title">${layer.label}</div><div class="nodes"></div>`;
+        const nodesEl = el.querySelector(".nodes");
+        layer.nodes.forEach(n => {
+          const card = document.createElement("div");
+          card.className = `node ${activeSet.has(n.id) ? "active" : ""}`;
+          card.innerHTML = `<div class="file">${n.file.split("/").pop()}</div><div class="sub"><span>${n.role}</span><span class="stats">${n.stats}</span></div>`;
+          card.onclick = () => renderDiff(n.id);
+          nodesEl.appendChild(card);
+        });
+        canvas.appendChild(el);
+      });
+      document.getElementById("wk-step-badge").textContent = `STEP ${idx + 1} / ${WALKTHROUGH_DATA.steps.length}`;
+      document.getElementById("wk-step-title").textContent = step.title;
+      document.getElementById("wk-step-desc").textContent = step.desc;
+      renderDiff(step.focusNode || step.activeNodes[0]);
+    }
+
+    document.getElementById("btn-prev").onclick = () => { idx = (idx - 1 + WALKTHROUGH_DATA.steps.length) % WALKTHROUGH_DATA.steps.length; render(); };
+    document.getElementById("btn-next").onclick = () => { idx = (idx + 1) % WALKTHROUGH_DATA.steps.length; render(); };
+    document.getElementById("btn-play").onclick = (e) => {
+      if (timer) { clearInterval(timer); timer = null; e.target.textContent = "▶ Play"; return; }
+      e.target.textContent = "⏸ Pause";
+      timer = setInterval(() => { idx = (idx + 1) % WALKTHROUGH_DATA.steps.length; render(); }, 3500);
+    };
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") document.getElementById("btn-next").click();
+      if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+    });
+    render();
+  </script>
+</body>
+</html>
