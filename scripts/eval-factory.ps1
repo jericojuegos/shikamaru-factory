@@ -74,6 +74,10 @@ foreach ($Skill in @("shika", "blueprint", "dispatch", "verify", "ship", "observ
         )
     }
 }
+$ShikaFactoryContent = Get-Content (Join-Path $RepoRoot ".agents\skills\shika\SKILL.md") -Raw
+Assert-Eval "Suite 1" ".agents/skills/shika/SKILL.md enforces Brain Doctor .agents/ & docs/ hygiene audit" (
+    ($ShikaFactoryContent -match "Brain Doctor Hygiene Audit") -and ($ShikaFactoryContent -match "NEVER Auto-Delete")
+)
 
 # ==============================================================================
 # SUITE 2: Universal Stack-Agnostic Templates (<= 80-Line & <= 100-Line Caps)
