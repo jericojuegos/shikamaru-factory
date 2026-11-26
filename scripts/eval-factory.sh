@@ -38,6 +38,9 @@ assert_eval "blueprint unified spec.md.template exists" "[ -f '$REPO_ROOT/.agent
 for skill in blueprint dispatch verify ship observe; do
   assert_eval ".agents/skills/$skill/SKILL.md exists" "[ -f '$REPO_ROOT/.agents/skills/$skill/SKILL.md' ]"
 done
+assert_eval "ship 5-layer walkthrough.html.template exists" "[ -f '$REPO_ROOT/.agents/skills/ship/resources/walkthrough.html.template' ]"
+assert_eval "dispatch enforces Test Integrity & Anti-Slopsquatting" "grep -q 'Anti-Slopsquatting' '$REPO_ROOT/.agents/skills/dispatch/SKILL.md' && grep -q 'Red-First' '$REPO_ROOT/.agents/skills/dispatch/SKILL.md'"
+assert_eval "verify enforces Gate Immutability & DOM overlap QA" "grep -q 'Gate & Test-Tamper Immutability' '$REPO_ROOT/.agents/skills/verify/SKILL.md' && grep -q 'getBoundingClientRect' '$REPO_ROOT/.agents/skills/verify/SKILL.md'"
 
 echo "=================================================================="
 if [ "$FAILED" -eq 0 ]; then

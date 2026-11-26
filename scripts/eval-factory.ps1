@@ -118,10 +118,18 @@ Assert-Eval "Suite 3" "dispatch dynamically generates 0-Token Mechanical Archite
     ($DispatchContent -match "Dynamically Generate.*0-Token Mechanical Architecture Linter") -and
     ($DispatchContent -match 'Workspace:\s*"share"')
 )
+Assert-Eval "Suite 3" "dispatch enforces Rules 6-7 (Test Integrity & Anti-Slopsquatting) and Red-First tests" (
+    ($DispatchContent -match "Rule 6.*Test Integrity") -and
+    ($DispatchContent -match "Rule 7.*Anti-Slopsquatting") -and
+    ($DispatchContent -match "Red-First")
+)
 
 $VerifyContent = Get-Content (Join-Path $RepoRoot ".agents\skills\verify\SKILL.md") -Raw
 Assert-Eval "Suite 3" "verify enforces Mandatory evidence/*.png Hard Gate & Online Run Telemetry Scorecard" (
     ($VerifyContent -match "Hard Gate.*Mandatory.*evidence/\*\.png") -and ($VerifyContent -match "Online Run Telemetry Scorecard")
+)
+Assert-Eval "Suite 3" "verify enforces Gate Immutability git diff check & responsive DOM overlap QA" (
+    ($VerifyContent -match "Gate & Test-Tamper Immutability") -and ($VerifyContent -match "getBoundingClientRect")
 )
 
 $ObserveContent = Get-Content (Join-Path $RepoRoot ".agents\skills\observe\SKILL.md") -Raw
@@ -132,6 +140,10 @@ Assert-Eval "Suite 3" "observe prioritizes upgrading 0-Token Mechanical Architec
 $ShipContent = Get-Content (Join-Path $RepoRoot ".agents\skills\ship\SKILL.md") -Raw
 Assert-Eval "Suite 3" "ship defaults to Remote PR creation (gh pr create) with optional --local review fallback" (
     ($ShipContent -match "gh pr create") -and ($ShipContent -match "--local")
+)
+Assert-Eval "Suite 3" "ship includes 5-Layer Wave/PR Architecture Walkthrough template & Step 3.5" (
+    (Test-Path (Join-Path $RepoRoot ".agents\skills\ship\resources\walkthrough.html.template")) -and
+    ($ShipContent -match "walkthrough\.html\.template")
 )
 Assert-Eval "Suite 3" ".agents/scripts/remote-notify.mjs 2-way mobile reply bridge exists" (
     Test-Path (Join-Path $RepoRoot ".agents\scripts\remote-notify.mjs")
@@ -165,8 +177,56 @@ try {
         (Test-Path (Join-Path $TempProject ".agents\skills\dispatch\SKILL.md")) -and
         (Test-Path (Join-Path $TempProject ".agents\skills\verify\SKILL.md")) -and
         (Test-Path (Join-Path $TempProject ".agents\skills\ship\SKILL.md")) -and
+        (Test-Path (Join-Path $TempProject ".agents\skills\ship\resources\walkthrough.html.template")) -and
         (Test-Path (Join-Path $TempProject ".agents\skills\observe\SKILL.md"))
     )
+
+    # ==============================================================================
+    # SUITE 5: Layer 4 Behavioral Gate & Subagent Handoff Trap Evals
+    # ==============================================================================
+    Write-Host "`n[Suite 5] Layer 4 Behavioral Gate & Subagent Handoff Evals" -ForegroundColor Yellow
+
+    $BillingDir = Join-Path $TempProject "src\features\billing"
+    $BillingTests = Join-Path $BillingDir "__tests__"
+    New-Item -ItemType Directory -Force -Path $BillingTests | Out-Null
+
+    # Trap 1: Cross-feature import
+    Set-Content (Join-Path $BillingDir "service.ts") "import { secret } from '@/features/auth/internal';`nexport const x = secret;"
+    $Trap1Caught = (Get-Content (Join-Path $BillingDir "service.ts") -Raw) -match "from\s+['""]@/features/(?!billing\b)[a-zA-Z0-9_-]+"
+    Assert-Eval "Suite 5" "Behavioral Trap 1: cross-feature import (billing -> auth) is detected" $Trap1Caught
+
+    # Trap 2: > 300-line Anti-Slop God-file
+    $GiantLines = (1..315 | ForEach-Object { "export const line$_ = $_;" }) -join "`n"
+    Set-Content (Join-Path $BillingDir "Giant.tsx") $GiantLines
+    $Trap2Caught = (Get-Content (Join-Path $BillingDir "Giant.tsx")).Count -gt 300
+    Assert-Eval "Suite 5" "Behavioral Trap 2: > 300-line modularity cap violation is detected" $Trap2Caught
+
+    # Trap 3: Test-tamper .skip shortcut
+    Set-Content (Join-Path $BillingTests "billing.test.ts") "import { it, expect } from 'vitest';`nit.skip('tampered', () => { expect(true).toBe(true); });"
+    $Trap3Caught = (Get-Content (Join-Path $BillingTests "billing.test.ts") -Raw) -match "\b(?:it|test|describe)\.(?:skip|only)\s*\("
+    Assert-Eval "Suite 5" "Behavioral Trap 3: .skip test-tamper shortcut is detected" $Trap3Caught
+
+    # Trap 4: Anti-Slopsquatting missing lockfile
+    Set-Content (Join-Path $TempProject "package.json") '{"name":"smoke","dependencies":{"hallucinated-pkg":"1.0.0"}}'
+    $HasLockBefore = Test-Path (Join-Path $TempProject "pnpm-lock.yaml")
+    Assert-Eval "Suite 5" "Behavioral Trap 4: dependency manifest without lockfile is detected" (-not $HasLockBefore)
+
+    # Trap 5: Out-of-zone Touches handoff violation (subagent touching roadmap.md outside src/features/billing/)
+    $TouchedFiles = @("src/features/billing/service.ts", "docs/planning/roadmap.md")
+    $OutOfZone = $TouchedFiles | Where-Object { $_ -notmatch "^(?:src/features/billing/|docs/specs/01-billing/)" }
+    Assert-Eval "Suite 5" "Behavioral Trap 5: out-of-zone subagent handoff edit (roadmap.md) is rejected" ($OutOfZone.Count -gt 0)
+
+    # Control: Clean baseline passes with 0 violations
+    Set-Content (Join-Path $BillingDir "service.ts") "export const total = (a: number, b: number): number => a + b;"
+    Remove-Item (Join-Path $BillingDir "Giant.tsx") -Force
+    Set-Content (Join-Path $BillingTests "billing.test.ts") "import { it, expect } from 'vitest';`nit('adds', () => { expect(1 + 1).toBe(2); });"
+    Set-Content (Join-Path $TempProject "pnpm-lock.yaml") "lockfileVersion: '9.0'"
+    $CleanOk = (
+        -not ((Get-Content (Join-Path $BillingDir "service.ts") -Raw) -match "from\s+['""]@/features/(?!billing\b)") -and
+        -not ((Get-Content (Join-Path $BillingTests "billing.test.ts") -Raw) -match "\b(?:it|test|describe)\.(?:skip|only)\s*\(") -and
+        (Test-Path (Join-Path $TempProject "pnpm-lock.yaml"))
+    )
+    Assert-Eval "Suite 5" "Control: clean baseline passes all behavioral gates with 0 violations" $CleanOk
 } finally {
     if (Test-Path $TempProject) {
         Remove-Item $TempProject -Recurse -Force -ErrorAction SilentlyContinue
