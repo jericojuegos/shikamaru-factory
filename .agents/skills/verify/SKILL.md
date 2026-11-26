@@ -31,9 +31,11 @@ description: >-
 
 ## Step 2 — Level 2 & 3: EARS Evidence Table & Autonomous First-Pass Browser QA ("Test-Before-Notify")
 
-1. **🚫 Hard Gate — Mandatory `docs/specs/<NN-feature-slug>/evidence/*.png` for UI / Admin / Endpoint Features:**
-   - Never use the human as a first-pass QA tester. Whenever UI views, components, forms, or interactive routes are touched, drive the real application in a browser (via Playwright `page.screenshot()` or the `flash` `browser` subagent), verify zero `console.error` or `4xx/5xx` failures, self-heal any runtime defects, and save proof screenshots to `docs/specs/<NN-feature-slug>/evidence/*.png`.
-2. Populate every row of the **`Evidence / Proof`** column in `docs/specs/<NN-feature-slug>/spec.md` (Section 4) with exact unit test citations (`feature.test.ts:L24 PASS`) and browser screenshot paths (`./evidence/01-happy-path.png`).
+1. **🚫 Hard Gate — Mandatory Responsive `docs/specs/<NN-feature-slug>/evidence/*.png` & Overlap QA for UI / Admin / Endpoint Features:**
+   - Never use the human as a first-pass QA tester. Whenever UI views, components, forms, or interactive routes are touched, drive the real application in a browser (via Playwright `page.screenshot()` or the `flash` `browser` subagent) across at least **Mobile (`390×844`)** and **Desktop (`1440×900`)** viewports (plus **Tablet (`768×1024`)** for complex dashboards).
+   - **0-Token DOM Bounding-Box Overlap & Overflow Check:** Verify zero `console.error`, zero `4xx/5xx` failures, zero horizontal overflow (`scrollWidth <= innerWidth`), and zero unintended `getBoundingClientRect()` collisions between fixed/sticky bars, cards, and interactive controls.
+   - **Parallel `flash` Critic Fan-Out (Multi-View Waves):** When verifying multi-view UI waves with subagent tools available, fan out parallel `flash` visual critics on the mobile/desktop captures, merge deduplicated `P0/P1` layout defects in the Wave Coordinator thread, self-heal any overlap/clipping, and save clean proof screenshots to `docs/specs/<NN-feature-slug>/evidence/*.png`.
+2. Populate every row of the **`Evidence / Proof`** column in `docs/specs/<NN-feature-slug>/spec.md` (Section 4) with exact unit test citations (`feature.test.ts:L24 PASS`) and browser screenshot paths (`./evidence/01-happy-desktop.png`, `./evidence/02-happy-mobile.png`).
 
 ---
 
