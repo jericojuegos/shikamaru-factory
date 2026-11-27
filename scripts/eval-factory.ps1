@@ -64,7 +64,7 @@ if (Test-Path $ProtocolPath) {
     )
 }
 
-foreach ($Skill in @("shika", "blueprint", "dispatch", "verify", "ship", "observe")) {
+foreach ($Skill in @("shika", "intake", "blueprint", "dispatch", "verify", "ship", "observe")) {
     $SkillPath = Join-Path $RepoRoot ".agents\skills\$Skill\SKILL.md"
     Assert-Eval "Suite 1" ".agents/skills/$Skill/SKILL.md exists" (Test-Path $SkillPath)
     if (Test-Path $SkillPath) {

@@ -29,8 +29,8 @@ description: >-
    - **`.agents/` Strict Check:** Canonical Factory subfolders are **only** `rules/`, `skills/`, and `scripts/` (plus `templates/` only inside the Master Factory repo itself). Flag `⚠️ .agents/ Drift` if:
      - Legacy root `.agent/` exists, or `.agents/{workflows,roles,knowledge,planning,specs}` exist
      - Multi-engine collision: `execution-protocol.md` or `kitchen-protocol.md` exists alongside `factory-protocol.md`
-     - Foreign skills exist in `.agents/skills/` outside Factory (`shika`, `blueprint`, `dispatch`, `verify`, `ship`, `observe`)
-   - **`docs/` Safe Check (Warn & Confirm Only — NEVER Auto-Delete):** Canonical Brain entries are `INDEX.md`, `foundation/`, `planning/`, `specs/` *(plus optional `audits/`)*. Flag `⚠️ docs/ Hygiene Warning` if legacy paths (`docs/knowledge/`, `docs/foundation/spec.md`) or unexpected folders/files exist in `docs/`. Never delete `docs/` files without explicit user confirmation (offer **Migrate**, **Keep/Ignore**, or **Remove**).
+     - Foreign skills exist in `.agents/skills/` outside Factory (`shika`, `intake`, `blueprint`, `dispatch`, `verify`, `ship`, `observe`)
+   - **`docs/` Safe Check (Warn & Confirm Only — NEVER Auto-Delete):** Canonical Brain entries are `INDEX.md`, `foundation/`, `planning/`, `specs/`, `design-reference/` *(plus optional `audits/`)*. Flag `⚠️ docs/ Hygiene Warning` if legacy paths (`docs/knowledge/`, `docs/foundation/spec.md`) or unexpected folders/files exist in `docs/`. Never delete `docs/` files without explicit user confirmation (offer **Migrate**, **Keep/Ignore**, or **Remove**).
 
 ---
 
@@ -39,6 +39,7 @@ description: >-
 | Detected State | Exact Next Command | Why |
 | :--- | :--- | :--- |
 | **No `roadmap.md` (New or Brownfield Repo)** | **`/blueprint`** | Auto-detects/selects stack, tailors `stack-rules.md`, compiles Wave Matrix + `spec.md`. |
+| **Files in `docs/design-reference/` (or `docs/foundation/design-reference/`) + missing `design-system.md`** | **`/intake`** | Extracts visual tokens into `docs/foundation/design-system.md` & syncs `roadmap.md` waves. |
 | **`00-scaffold` is `[ ]`** | **`/dispatch 00-scaffold`** | Installs base app, CI, and 0-Token Mechanical Architecture Linter. |
 | **Next `[ ]` Feature missing `spec.md`** | **`/blueprint <NN-feature-slug>`** | Compiles unified EARS `spec.md` with disjoint `Touches` zone. |
 | **Unblocked Wave `[ ]` ready with `spec.md`** | **`/dispatch Wave <N>`** *(or `/dispatch <slug>`)* | Dispatches parallel isolated subagents for the wave. |
