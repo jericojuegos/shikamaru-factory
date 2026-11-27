@@ -3,108 +3,187 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wave Architecture Walkthrough</title>
+  <title>Animated Wave / PR Architecture Walkthrough</title>
   <style>
-    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; --add:#22c55e; --del:#ef4444; }
+    :root { --bg:#090d16; --panel:#0f172a; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --add:#22c55e; --del:#ef4444; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); display:grid; grid-template-rows:auto 1fr auto; height:100vh; overflow:hidden; }
-    header { padding:12px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    header h1 { margin:0; font-size:15px; font-weight:600; }
-    header .meta { font-size:12px; color:var(--muted); }
-    main { display:grid; grid-template-columns:1.35fr 1fr; min-height:0; }
-    .canvas { padding:14px 18px; overflow:auto; display:flex; flex-direction:column; gap:10px; border-right:1px solid var(--border); }
-    .layer { background:rgba(17,24,39,.7); border:1px solid var(--border); border-radius:10px; padding:10px 12px; transition:border-color .2s, opacity .2s; }
-    .layer.dim { opacity:.35; }
-    .layer.active { border-color:var(--accent); box-shadow:0 0 0 1px rgba(56,189,248,.25); }
-    .layer-title { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; font-weight:700; }
-    .nodes { display:flex; flex-wrap:wrap; gap:8px; }
-    .node { background:#0f172a; border:1px solid #334155; border-radius:8px; padding:8px 10px; min-width:170px; cursor:pointer; transition:transform .15s, border-color .15s; }
-    .node:hover { transform:translateY(-1px); border-color:var(--accent); }
-    .node.active { border-color:var(--accent); background:#172554; }
+    header { padding:10px 18px; border-bottom:1px solid var(--border); background:var(--panel); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    header h1 { margin:0; font-size:14px; font-weight:600; letter-spacing:-.01em; }
+    header .meta { font-size:12px; color:var(--muted); font-family:ui-monospace,monospace; }
+    main { display:grid; grid-template-columns:1.4fr 1fr; min-height:0; }
+    .canvas-wrap { position:relative; overflow:auto; border-right:1px solid var(--border); background:radial-gradient(circle at 1px 1px, rgba(148,163,184,.12) 1px, transparent 0) 0 0 / 20px 20px; }
+    .canvas-stage { position:relative; padding:16px 20px; display:flex; flex-direction:column; gap:14px; transform-origin:top left; transition:transform .2s ease; min-width:540px; }
+    svg.edges { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; overflow:visible; }
+    .edge-base { fill:none; stroke:#334155; stroke-width:1.5; opacity:.45; transition:opacity .25s, stroke .25s; }
+    .edge-active { fill:none; stroke:var(--accent); stroke-width:2.25; stroke-dasharray:7 5; animation:dashFlow .75s linear infinite; filter:drop-shadow(0 0 5px rgba(56,189,248,.55)); }
+    @keyframes dashFlow { to { stroke-dashoffset:-24; } }
+    .zoom-bar { position:sticky; bottom:12px; float:right; margin-right:12px; z-index:5; display:inline-flex; gap:4px; background:rgba(15,23,42,.9); border:1px solid #334155; border-radius:8px; padding:3px; backdrop-filter:blur(6px); }
+    .zoom-bar button { padding:4px 8px; font-size:11px; border:0; background:transparent; color:var(--muted); border-radius:5px; cursor:pointer; }
+    .zoom-bar button:hover { color:#fff; background:#1e293b; }
+    .layer { position:relative; z-index:1; background:rgba(15,23,42,.78); border:1px solid var(--border); border-radius:10px; padding:10px 14px; display:grid; grid-template-columns:150px 1fr; align-items:center; gap:12px; transition:border-color .25s, opacity .25s, box-shadow .25s; }
+    .layer.dim { opacity:.32; }
+    .layer.active { border-color:rgba(56,189,248,.55); box-shadow:inset 0 0 0 1px rgba(56,189,248,.14); }
+    .layer-title { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700; line-height:1.35; }
+    .nodes { display:flex; flex-wrap:wrap; gap:12px; }
+    .node { position:relative; z-index:3; background:#0b1222; border:1px solid #334155; border-radius:8px; padding:8px 11px; min-width:168px; cursor:pointer; transition:transform .18s ease, border-color .18s, box-shadow .18s, background .18s; }
+    .node:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .node.active { border-color:var(--accent); background:#112240; box-shadow:0 0 14px rgba(56,189,248,.22); }
+    .node.focused { box-shadow:0 0 0 2px var(--accent), 0 0 18px rgba(56,189,248,.38); }
     .node .file { font-family:ui-monospace,monospace; font-size:12px; font-weight:600; color:#f8fafc; }
-    .node .sub { font-size:11px; color:var(--muted); margin-top:2px; display:flex; justify-content:space-between; gap:8px; }
+    .node .sub { font-size:11px; color:var(--muted); margin-top:3px; display:flex; justify-content:space-between; gap:8px; }
     .node .stats { color:var(--add); font-family:ui-monospace,monospace; }
-    .diff-pane { display:flex; flex-direction:column; min-height:0; background:#090d16; }
-    .diff-head { padding:10px 14px; border-bottom:1px solid var(--border); font-family:ui-monospace,monospace; font-size:12px; color:var(--accent); }
-    pre.diff { margin:0; padding:12px 14px; overflow:auto; font-family:ui-monospace,monospace; font-size:12px; line-height:1.5; flex:1; }
-    .line-add { color:#86efac; background:rgba(34,197,94,.12); display:block; }
-    .line-del { color:#fca5a5; background:rgba(239,68,68,.12); display:block; }
-    footer { border-top:1px solid var(--border); padding:12px 18px; background:var(--panel); display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; }
-    .narration .badge { display:inline-block; background:#0284c7; color:#fff; font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; margin-right:8px; }
+    .diff-pane { display:flex; flex-direction:column; min-height:0; background:#070b13; }
+    .diff-head { padding:9px 14px; border-bottom:1px solid var(--border); font-family:ui-monospace,monospace; font-size:12px; color:var(--accent); display:flex; justify-content:space-between; }
+    pre.diff { margin:0; padding:10px 0; overflow:auto; font-family:ui-monospace,monospace; font-size:12px; line-height:1.55; flex:1; }
+    .dline { display:grid; grid-template-columns:36px 1fr; padding:0 12px; transition:background .25s; border-left:3px solid transparent; }
+    .dline .ln { color:#475569; user-select:none; text-align:right; padding-right:10px; font-size:11px; }
+    .dline.add { color:#86efac; background:rgba(34,197,94,.1); }
+    .dline.del { color:#fca5a5; background:rgba(239,68,68,.1); }
+    .dline.spot { background:rgba(56,189,248,.18); border-left-color:var(--accent); animation:spotPulse 1.6s ease-in-out infinite alternate; }
+    @keyframes spotPulse { from { background:rgba(56,189,248,.13); } to { background:rgba(56,189,248,.24); } }
+    footer { border-top:1px solid var(--border); padding:10px 18px 12px; background:var(--panel); display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; position:relative; }
+    .progress-track { position:absolute; top:0; left:0; right:0; height:2px; background:#1e293b; }
+    .progress-fill { height:100%; width:0%; background:var(--accent); transition:width .12s linear; }
+    .narration .badge { display:inline-block; background:#0284c7; color:#fff; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; margin-right:8px; }
     .narration .title { font-size:13px; font-weight:600; }
-    .narration p { margin:5px 0 0; font-size:12.5px; color:#cbd5e1; line-height:1.45; }
-    .controls { display:flex; gap:8px; align-items:center; }
-    button { background:#1e293b; color:var(--text); border:1px solid #334155; border-radius:7px; padding:7px 12px; font-size:12px; cursor:pointer; }
-    button:hover { border-color:var(--accent); }
-    button.primary { background:#0284c7; border-color:#0284c7; color:#fff; font-weight:600; }
-    @media (max-width: 900px) { main { grid-template-columns:1fr; grid-template-rows:1fr 1fr; } .canvas { border-right:0; border-bottom:1px solid var(--border); } }
+    .narration p { margin:4px 0 0; font-size:12.5px; color:#cbd5e1; line-height:1.45; }
+    .controls-col { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+    .controls, .speeds, .dots { display:flex; gap:6px; align-items:center; }
+    button.ctrl { background:#1e293b; color:var(--text); border:1px solid #334155; border-radius:7px; padding:6px 11px; font-size:12px; cursor:pointer; }
+    button.ctrl:hover { border-color:var(--accent); }
+    button.ctrl.primary { background:#0284c7; border-color:#0284c7; color:#fff; font-weight:600; min-width:74px; }
+    button.spd { background:transparent; color:var(--muted); border:1px solid transparent; border-radius:5px; padding:2px 6px; font-size:11px; cursor:pointer; font-family:ui-monospace,monospace; }
+    button.spd.active { color:var(--accent); border-color:rgba(56,189,248,.45); background:rgba(56,189,248,.1); }
+    .dot { width:8px; height:8px; border-radius:999px; background:#334155; cursor:pointer; border:0; padding:0; transition:all .2s; }
+    .dot.active { width:20px; background:var(--accent); }
+    @media (max-width: 900px) { main { grid-template-columns:1fr; grid-template-rows:1fr 1fr; } .canvas-wrap { border-right:0; border-bottom:1px solid var(--border); } }
   </style>
 </head>
 <body>
   <header>
-    <h1 id="wk-title">Wave / PR Architecture Walkthrough</h1>
-    <div class="meta" id="wk-meta">5-Layer Data Flow & Diff Tour · Use ← / → keys</div>
+    <h1 id="wk-title">Animated Wave / PR Architecture Walkthrough</h1>
+    <div class="meta" id="wk-meta">5-Layer SVG Flow & Diff Tour · Space = Play · ← / → = Step</div>
   </header>
   <main>
-    <section class="canvas" id="wk-canvas"></section>
+    <section class="canvas-wrap" id="wk-wrap">
+      <div class="canvas-stage" id="wk-stage">
+        <svg class="edges" id="wk-svg">
+          <defs>
+            <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+            <marker id="arrow-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+          </defs>
+          <g id="wk-edges"></g>
+        </svg>
+        <div id="wk-layers" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+      <div class="zoom-bar">
+        <button id="z-out" type="button" title="Zoom out">−</button>
+        <button id="z-fit" type="button" title="Reset zoom">Fit</button>
+        <button id="z-in" type="button" title="Zoom in">+</button>
+      </div>
+    </section>
     <aside class="diff-pane">
-      <div class="diff-head" id="wk-diff-file">Select a file or step</div>
+      <div class="diff-head"><span id="wk-diff-file">Select a file</span><span id="wk-diff-stats"></span></div>
       <pre class="diff" id="wk-diff"></pre>
     </aside>
   </main>
   <footer>
+    <div class="progress-track"><div class="progress-fill" id="wk-prog"></div></div>
     <div class="narration">
-      <div><span class="badge" id="wk-step-badge">STEP 1 / 1</span><span class="title" id="wk-step-title">Overview</span></div>
+      <div style="display:flex;align-items:center;gap:10px;"><span class="badge" id="wk-step-badge">STEP 1 / 1</span><span class="title" id="wk-step-title">Overview</span><div class="dots" id="wk-dots"></div></div>
       <p id="wk-step-desc"></p>
     </div>
-    <div class="controls">
-      <button id="btn-prev" type="button">← Prev</button>
-      <button id="btn-play" class="primary" type="button">▶ Play</button>
-      <button id="btn-next" type="button">Next →</button>
+    <div class="controls-col">
+      <div class="controls">
+        <button id="btn-prev" class="ctrl" type="button">← Prev</button>
+        <button id="btn-play" class="ctrl primary" type="button">▶ Play</button>
+        <button id="btn-next" class="ctrl" type="button">Next →</button>
+      </div>
+      <div class="speeds" id="wk-speeds">
+        <button class="spd" data-spd="0.8" type="button">0.8x</button>
+        <button class="spd active" data-spd="1" type="button">1x</button>
+        <button class="spd" data-spd="1.25" type="button">1.25x</button>
+        <button class="spd" data-spd="1.5" type="button">1.5x</button>
+      </div>
     </div>
   </footer>
   <script>
-    // Replace WALKTHROUGH_DATA with the wave/PR's real layers, files, diff hunks, and data-flow steps
+    // Replace WALKTHROUGH_DATA with the wave/PR's real layers, edges, diff hunks, and animated steps
     const WALKTHROUGH_DATA = {
       title: "Wave N: [Wave / PR Title]",
-      meta: "[N] files changed (+X / -Y) · 5-Layer Architecture Walkthrough",
+      meta: "[N] files changed (+X / -Y) · 5-Layer Animated Diff Walkthrough",
       layers: [
-        { id: "L1", label: "1. Spec & Contracts", nodes: [{ id: "spec", file: "docs/specs/01-feature/spec.md", role: "EARS & Contracts", stats: "+80", diff: "+ ## Req 1.1: Example requirement" }] },
-        { id: "L2", label: "2. Data & Schema", nodes: [{ id: "schema", file: "src/features/example/schema.ts", role: "Validation Schema", stats: "+45", diff: "+ export const PayloadSchema = z.object({...});" }] },
-        { id: "L3", label: "3. Domain & API Engine", nodes: [{ id: "service", file: "src/features/example/service.ts", role: "Pure Domain Logic", stats: "+92", diff: "+ export async function executeAction() { ... }" }] },
-        { id: "L4", label: "4. Interactive UI", nodes: [{ id: "ui", file: "src/features/example/Panel.tsx", role: "Responsive View", stats: "+110", diff: "+ export function Panel() { return <section>...</section>; }" }] },
-        { id: "L5", label: "5. Tests & Guardrails", nodes: [{ id: "test", file: "src/features/example/__tests__/example.test.ts", role: "Red-First Invariants", stats: "+64", diff: "+ it('Property 1: happy path', () => { ... });" }] }
+        { id: "L1", label: "1. Spec & Contracts", nodes: [{ id: "spec", file: "docs/specs/01-feature/spec.md", role: "EARS & Contracts", stats: "+80", diff: "  # Feature Spec\n+ ## Req 1.1: Validate incoming payload\n+ ## Property 1: Happy-path invariant\n+ ## Property 2: Unauthorized rejection" }] },
+        { id: "L2", label: "2. Data & Schema", nodes: [{ id: "schema", file: "src/features/example/schema.ts", role: "Zod Validation", stats: "+45", diff: "  import { z } from 'zod';\n+ export const PayloadSchema = z.object({\n+   amount: z.number().positive(),\n+ });" }] },
+        { id: "L3", label: "3. Domain & API Engine", nodes: [{ id: "service", file: "src/features/example/service.ts", role: "Pure Domain Logic", stats: "+92", diff: "+ import { PayloadSchema } from './schema';\n+ export async function executeAction(raw: unknown) {\n+   const input = PayloadSchema.parse(raw);\n+   return { ok: true, total: input.amount };\n+ }" }] },
+        { id: "L4", label: "4. Interactive UI", nodes: [{ id: "ui", file: "src/features/example/Panel.tsx", role: "Responsive View", stats: "+110", diff: "+ export function Panel() {\n+   return <section aria-label=\"Summary\">Ready</section>;\n+ }" }] },
+        { id: "L5", label: "5. Tests & Guardrails", nodes: [{ id: "test", file: "src/features/example/__tests__/example.test.ts", role: "Red-First Invariants", stats: "+64", diff: "+ it('Property 1: computes positive total', async () => {\n+   expect((await executeAction({ amount: 42 })).total).toBe(42);\n+ });" }] }
       ],
+      edges: [["spec", "schema"], ["schema", "service"], ["service", "ui"], ["service", "test"]],
       steps: [
-        { title: "Wave Overview", desc: "End-to-end data flow from EARS contract to schema, domain engine, UI, and invariant tests.", activeNodes: ["spec", "schema", "service", "ui", "test"], focusNode: "spec" },
-        { title: "Schema & Domain Engine", desc: "Validated payloads enter the pure domain service inside the feature isolation zone.", activeNodes: ["schema", "service"], focusNode: "service" },
-        { title: "UI & Verification Proof", desc: "Responsive UI renders verified states backed by Red-First invariant tests.", activeNodes: ["ui", "test"], focusNode: "test" }
+        { title: "Full 5-Layer Wave Overview", desc: "Animated end-to-end architecture flow from EARS contract through validation, domain service, UI, and Red-First tests.", activeNodes: ["spec", "schema", "service", "ui", "test"], activeEdges: [["spec","schema"],["schema","service"],["service","ui"],["service","test"]], focusNode: "spec", focusLines: [2, 4] },
+        { title: "Schema -> Domain Transformation", desc: "Untrusted payloads pass through Zod validation before entering pure domain logic inside the feature isolation zone.", activeNodes: ["schema", "service"], activeEdges: [["schema", "service"]], focusNode: "service", focusLines: [2, 4] },
+        { title: "UI Delivery & Red-First Proof", desc: "Domain results feed both the responsive UI component and deterministic Red-First invariant tests.", activeNodes: ["service", "ui", "test"], activeEdges: [["service", "ui"], ["service", "test"]], focusNode: "test", focusLines: [1, 3] }
       ]
     };
 
-    let idx = 0, timer = null;
+    let idx = 0, zoom = 1, speed = 1, playing = false, raf = null, startTs = 0;
+    const BASE_MS = 4200;
     const nodeMap = new Map();
-    WALKTHROUGH_DATA.layers.forEach(l => l.nodes.forEach(n => nodeMap.set(n.id, { ...n, layerId: l.id })));
+    WALKTHROUGH_DATA.layers.forEach(l => l.nodes.forEach(n => nodeMap.set(n.id, n)));
     document.getElementById("wk-title").textContent = WALKTHROUGH_DATA.title;
     document.getElementById("wk-meta").textContent = WALKTHROUGH_DATA.meta;
 
-    function renderDiff(nodeId) {
+    function renderDiff(nodeId, spotRange) {
       const n = nodeMap.get(nodeId);
       if (!n) return;
-      document.getElementById("wk-diff-file").textContent = `${n.file} (${n.stats})`;
-      document.getElementById("wk-diff").innerHTML = (n.diff || "").split("\n").map(line => {
+      document.getElementById("wk-diff-file").textContent = n.file;
+      document.getElementById("wk-diff-stats").textContent = n.stats;
+      const pre = document.getElementById("wk-diff");
+      pre.innerHTML = (n.diff || "").split("\n").map((line, i) => {
+        const ln = i + 1;
         const esc = line.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-        if (line.startsWith("+")) return `<span class="line-add">${esc}</span>`;
-        if (line.startsWith("-")) return `<span class="line-del">${esc}</span>`;
-        return `<span>${esc}</span>`;
-      }).join("\n");
+        const cls = [line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : ""];
+        if (spotRange && ln >= spotRange[0] && ln <= spotRange[1]) cls.push("spot");
+        return `<div class="dline ${cls.join(" ")}" data-ln="${ln}"><span class="ln">${ln}</span><span>${esc || " "}</span></div>`;
+      }).join("");
+      const firstSpot = pre.querySelector(".dline.spot");
+      if (firstSpot) firstSpot.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function drawEdges() {
+      const step = WALKTHROUGH_DATA.steps[idx];
+      const actKey = new Set((step.activeEdges || []).map(e => `${e[0]}->${e[1]}`));
+      const stage = document.getElementById("wk-stage");
+      const sRect = stage.getBoundingClientRect();
+      const g = document.getElementById("wk-edges");
+      g.innerHTML = "";
+      (WALKTHROUGH_DATA.edges || []).forEach(([from, to]) => {
+        const a = stage.querySelector(`[data-node="${from}"]`);
+        const b = stage.querySelector(`[data-node="${to}"]`);
+        if (!a || !b) return;
+        const rA = a.getBoundingClientRect(), rB = b.getBoundingClientRect();
+        const x1 = (rA.left + rA.width / 2 - sRect.left) / zoom;
+        const y1 = (rA.bottom - sRect.top) / zoom;
+        const x2 = (rB.left + rB.width / 2 - sRect.left) / zoom;
+        const y2 = (rB.top - sRect.top) / zoom;
+        const dy = Math.max(24, Math.abs(y2 - y1) * 0.48);
+        const d = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+        const isAct = actKey.has(`${from}->${to}`);
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", d);
+        p.setAttribute("class", isAct ? "edge-active" : "edge-base");
+        p.setAttribute("marker-end", isAct ? "url(#arrow-act)" : "url(#arrow-dim)");
+        g.appendChild(p);
+      });
     }
 
     function render() {
       const step = WALKTHROUGH_DATA.steps[idx];
-      const activeSet = new Set(step.activeNodes);
-      const canvas = document.getElementById("wk-canvas");
-      canvas.innerHTML = "";
+      const activeSet = new Set(step.activeNodes || []);
+      const layersEl = document.getElementById("wk-layers");
+      layersEl.innerHTML = "";
       WALKTHROUGH_DATA.layers.forEach(layer => {
         const hasActive = layer.nodes.some(n => activeSet.has(n.id));
         const el = document.createElement("div");
@@ -113,29 +192,75 @@
         const nodesEl = el.querySelector(".nodes");
         layer.nodes.forEach(n => {
           const card = document.createElement("div");
-          card.className = `node ${activeSet.has(n.id) ? "active" : ""}`;
+          card.dataset.node = n.id;
+          card.className = `node ${activeSet.has(n.id) ? "active" : ""} ${step.focusNode === n.id ? "focused" : ""}`;
           card.innerHTML = `<div class="file">${n.file.split("/").pop()}</div><div class="sub"><span>${n.role}</span><span class="stats">${n.stats}</span></div>`;
-          card.onclick = () => renderDiff(n.id);
+          card.onclick = () => {
+            stageClearFocus();
+            card.classList.add("focused");
+            renderDiff(n.id, null);
+          };
           nodesEl.appendChild(card);
         });
-        canvas.appendChild(el);
+        layersEl.appendChild(el);
       });
       document.getElementById("wk-step-badge").textContent = `STEP ${idx + 1} / ${WALKTHROUGH_DATA.steps.length}`;
       document.getElementById("wk-step-title").textContent = step.title;
       document.getElementById("wk-step-desc").textContent = step.desc;
-      renderDiff(step.focusNode || step.activeNodes[0]);
+      const dots = document.getElementById("wk-dots");
+      dots.innerHTML = "";
+      WALKTHROUGH_DATA.steps.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.className = `dot ${i === idx ? "active" : ""}`;
+        b.onclick = () => { idx = i; startTs = performance.now(); render(); };
+        dots.appendChild(b);
+      });
+      renderDiff(step.focusNode || step.activeNodes[0], step.focusLines);
+      requestAnimationFrame(drawEdges);
     }
 
-    document.getElementById("btn-prev").onclick = () => { idx = (idx - 1 + WALKTHROUGH_DATA.steps.length) % WALKTHROUGH_DATA.steps.length; render(); };
-    document.getElementById("btn-next").onclick = () => { idx = (idx + 1) % WALKTHROUGH_DATA.steps.length; render(); };
-    document.getElementById("btn-play").onclick = (e) => {
-      if (timer) { clearInterval(timer); timer = null; e.target.textContent = "▶ Play"; return; }
-      e.target.textContent = "⏸ Pause";
-      timer = setInterval(() => { idx = (idx + 1) % WALKTHROUGH_DATA.steps.length; render(); }, 3500);
-    };
+    function stageClearFocus() {
+      document.querySelectorAll(".node.focused").forEach(el => el.classList.remove("focused"));
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      const dur = BASE_MS / speed;
+      const pct = Math.min(100, ((now - startTs) / dur) * 100);
+      document.getElementById("wk-prog").style.width = `${pct}%`;
+      if (now - startTs >= dur) {
+        idx = (idx + 1) % WALKTHROUGH_DATA.steps.length;
+        startTs = now;
+        render();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function togglePlay() {
+      playing = !playing;
+      document.getElementById("btn-play").textContent = playing ? "⏸ Pause" : "▶ Play";
+      if (playing) { startTs = performance.now(); raf = requestAnimationFrame(tick); }
+      else { cancelAnimationFrame(raf); document.getElementById("wk-prog").style.width = "0%"; }
+    }
+
+    document.getElementById("btn-prev").onclick = () => { idx = (idx - 1 + WALKTHROUGH_DATA.steps.length) % WALKTHROUGH_DATA.steps.length; startTs = performance.now(); render(); };
+    document.getElementById("btn-next").onclick = () => { idx = (idx + 1) % WALKTHROUGH_DATA.steps.length; startTs = performance.now(); render(); };
+    document.getElementById("btn-play").onclick = togglePlay;
+    document.querySelectorAll(".spd").forEach(btn => btn.onclick = () => {
+      document.querySelectorAll(".spd").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      speed = parseFloat(btn.dataset.spd);
+      startTs = performance.now();
+    });
+    const setZoom = (z) => { zoom = Math.min(1.4, Math.max(0.7, z)); document.getElementById("wk-stage").style.transform = `scale(${zoom})`; setTimeout(drawEdges, 210); };
+    document.getElementById("z-in").onclick = () => setZoom(zoom + 0.1);
+    document.getElementById("z-out").onclick = () => setZoom(zoom - 0.1);
+    document.getElementById("z-fit").onclick = () => setZoom(1);
+    window.addEventListener("resize", drawEdges);
     window.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") document.getElementById("btn-next").click();
       if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+      if (e.key === " ") { e.preventDefault(); togglePlay(); }
     });
     render();
   </script>
