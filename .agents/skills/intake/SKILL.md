@@ -34,11 +34,13 @@ Extract concrete visual specifications from the ingested designs and write (or m
 
 ---
 
-## Step 3 — Sync `docs/planning/roadmap.md` Wave Matrix
+## Step 3 — Brownfield Design-vs-Code Gap Audit & Sync `docs/planning/roadmap.md`
 
-1. **Update `docs/planning/roadmap.md`:**
-   - Map each distinct screen/capability from the Figma/PRD into `[ ]` rows in the **Dependency Wave Matrix** (`Feature ID`, `Title`, `Wave`, `Depends On`, non-overlapping `Touches`, `Model Tier`, `Status`) while preserving all existing `[x]` and `[>]` rows.
-2. **Link Feature References (Non-Destructive):**
+1. **Design-vs-Code Gap Audit (Automatic if source code already exists):**
+   - Inspect existing routes, views, and modules in the repo and classify every screen/section in `docs/design-reference/` as **`✅ Already Implemented`** (keep `[x]`), **`🟡 Partial / Visual Delta`** (queue targeted delta), or **`❌ Missing`** (add `[ ]`).
+2. **Update `docs/planning/roadmap.md`:**
+   - Map **`🟡 Partial / Visual Delta`** and **`❌ Missing`** items into the **Dependency Wave Matrix** (`Feature ID`, `Title`, `Wave`, `Depends On`, non-overlapping `Touches`, `Model Tier`, `Status`) while preserving all existing `[x]` and `[>]` rows.
+3. **Link Feature References (Non-Destructive):**
    - Link or copy feature-specific screenshots into `docs/specs/<NN-feature-slug>/design-reference/` without deleting originals in `docs/design-reference/`.
 
 ---
@@ -51,7 +53,12 @@ Do **not** write application code during `/intake`. End with this concise summar
 ## 🎨 Intake Complete: [Project Name]
 - **Inputs Ingested:** `[list files in docs/design-reference/ or Figma URL / PRD]`
 - **Design System:** `docs/foundation/design-system.md` (`Created` | `Updated`)
-- **Wave Matrix Synced:** `[N] new/updated features in docs/planning/roadmap.md`
+- **Gap Audit:** `[A] ✅ Implemented · [B] 🟡 Partial/Delta · [C] ❌ Missing`
+- **Wave Matrix Synced:** `[N] new/delta features in docs/planning/roadmap.md`
+
+| Design Screen / Section | Codebase Status | Exact Gap / Delta | Roadmap Action |
+| :--- | :--- | :--- | :--- |
+| `[Screen Name]` | `✅ Implemented \| 🟡 Partial \| ❌ Missing` | `[Matched file or missing UI/logic]` | `[Keep [x] \| Delta [>] \| Add [ ]]` |
 
 👉 **Next Command:** `/blueprint <NN-first-feature-slug>`
 *(Reply `go` to compile the unified EARS spec from your Figma designs now.)*
