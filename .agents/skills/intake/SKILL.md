@@ -18,6 +18,7 @@ description: >-
 1. **Inspect Design & Doc Drop-Zones:**
    - Check `docs/design-reference/` and `docs/foundation/design-reference/` for `.png`, `.jpg`, `.jpeg`, `.webp`, `.pdf`, `.html`, or `.md` files.
    - Read every image directly with `read_file` (or inspect the Figma URL via the Figma plugin/MCP if provided).
+   - **Host Chrome Isolation Rule:** When ingesting `.html` mockups in `docs/design-reference/`, ignore `[data-preview-only]` and `[data-host-chrome]` elements (e.g., `#wpadminbar`, `#adminmenu`, `#adminmenuwrap`, mockup switcher bars) and extract/implement ONLY `[data-build-scope="implement-only"]`.
    - Also incorporate any inline notes, PRDs, or GitHub issue details pasted alongside `/intake`.
 2. **Read Existing Foundation:**
    - Read `AGENTS.md`, `docs/foundation/` (`prd.md`, `architecture.md`, `tech-stack.md`, `design-system.md` if present), and `docs/planning/roadmap.md`.
