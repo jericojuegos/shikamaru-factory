@@ -3,6 +3,6 @@
 > **Closed-Loop Software Factory Telemetry (Inspired by Warp's Online Eval Architecture):**
 > Updated automatically by `/verify` and `/ship` after every feature or wave run, and analyzed by **`/observe`** to harden mechanical guardrails and optimize model-tier routing.
 
-| Date | Feature ID | Wave | Model Tier (`Frontier` / `Fast`) | First-Pass Success (`YES` / `NO`) | Strikes Used (`0/3`..`3/3`) | Mechanical Linter Violations Caught | Evidence Coverage (`uat.md` + `evidence/*.png`) | Status |
+| Date | Feature ID | Wave | Model Tier (`Frontier` / `Hybrid` / `Fast`) | First-Pass Success (`YES` / `NO`) | Strikes Used (`0/3`..`3/3`) | Mechanical Linter Violations Caught | Evidence Coverage (`uat.md` + `evidence/*.png`) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `YYYY-MM-DD` | `00-scaffold` | `Wave 0` | `Frontier` | `YES` | `0/3` | `0` | `100%` | `[x]` |

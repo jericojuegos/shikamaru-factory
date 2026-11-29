@@ -58,8 +58,10 @@ Treat models and agent harnesses as swappable variables:
 
 | Model Tier | When to Route | Execution Rules |
 | :--- | :--- | :--- |
-| **A. Fast / Low-Cost Mode** *(Flash / Lite / Haiku — Default for Atomic Tasks & Browser QA)* | Isolated sub-tasks (`1.1`, `1.2`), Level 3 Browser QA walkthroughs (`evidence/*.png`), and deterministic test fixes. | **Strict Atomic Mode:** Execute **1 sub-task at a time**, scope context strictly to the feature's `Touches` Isolation Zone + `docs/specs/<NN-feature-slug>/`, copy from `.agents/skills/dispatch/examples/`, and run terminal verification after every step. |
-| **B. Frontier Batch Mode** *(Gemini Pro/Argon, Claude Opus/Sonnet, Codex/o3)* | Coupled `⚡ BATCH` groups (schema + route handler + UI component), `/blueprint` wave architecture, and Blind-Diff Arbiter reviews. | **Coupled Batch Mode:** Declare `"Executing coupled batch: [task IDs]"`, implement coupled files together within the feature's `Touches` Isolation Zone, and run full verification (`build` + `typecheck` + `tests` + `architecture.test.*`). |
+| **A. Fast / Low-Cost Mode** *(Lightweight / Fast Tier — maps to `flash` subagent alias; default for Atomic Tasks & Browser QA)* | Isolated sub-tasks (`1.1`, `1.2`), Level 3 Browser QA walkthroughs (`evidence/*.png`), and deterministic test fixes. | **Strict Atomic Mode:** Execute **1 sub-task at a time**, scope context strictly to the feature's `Touches` Isolation Zone + `docs/specs/<NN-feature-slug>/`, copy from `.agents/skills/dispatch/examples/`, and run terminal verification after every step. |
+| **B. Frontier Batch Mode** *(Top-Tier Reasoning — or harness-native Planner+Executor mode like Antigravity `Orchestrator` / Plan-Act)* | Coupled `⚡ BATCH` groups (schema + route handler + UI component), `/blueprint` wave architecture, and Blind-Diff Arbiter reviews. | **Coupled Batch Mode:** Declare `"Executing coupled batch: [task IDs]"`, implement coupled files together within the feature's `Touches` Isolation Zone, and run full verification (`build` + `typecheck` + `tests` + `architecture.test.*`). |
+
+> **Version-Proof Routing:** Never hardcode expiring vendor model version names in rules, specs, or templates; route strictly by capability tier (`Frontier`, `Hybrid/Orchestrator`, `Fast`) and stable subagent aliases (`inherit`, `pro`, `flash`).
 
 ---
 

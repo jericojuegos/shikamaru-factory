@@ -49,7 +49,7 @@ Measure every agent run quantitatively (no "vibes") and append/update a row in `
 | **`Strikes Used`** | `0/3`, `1/3`, `2/3`, or `3/3 (BLOCKED)` | `0/3` |
 | **`Mechanical Linter Violations`** | Count of `architecture.test.*` violations caught & self-healed during the run | `0` at ship |
 | **`Evidence Coverage`** | `%` of `uat.md` EARS rows backed by automated test `file:line` + `./evidence/*.png` | `100%` |
-| **`Model Tier`** | `Frontier` or `Fast/Flash` | Cost-optimized |
+| **`Model Tier`** | `Frontier`, `Hybrid/Orchestrator`, or `Fast` | Cost-optimized |
 
 ---
 
